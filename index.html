@@ -1,0 +1,1152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080808">
+  <meta name="description" content="TAVRIK, Tbilisi. Independent watchmakers descended from railway linekeepers. Relay No. 43 with the in-house T.43-1 Line Comparator calibre.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23080808'/%3E%3Cpath d='M12 16h40M32 16v34' stroke='%23b8764f' stroke-width='5'/%3E%3C/svg%3E">
+  <title>TAVRIK — Relay No. 43</title>
+  <style>
+    :root{
+      --black:#080808;
+      --black-2:#0d0d0d;
+      --black-3:#121212;
+      --paper:#e8e0d4;
+      --paper-soft:#b7afa3;
+      --ash:#777168;
+      --line:#292723;
+      --copper:#b8764f;
+      --copper-bright:#d39a6b;
+      --signal:#9f3328;
+      --tantalum:#8f9297;
+      --serif:"Iowan Old Style","Baskerville","Times New Roman",serif;
+      --sans:"Helvetica Neue",Helvetica,Arial,sans-serif;
+      --gutter:clamp(22px,5vw,92px);
+      --ease:cubic-bezier(.16,1,.3,1);
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth;background:var(--black);color-scheme:dark}
+    body{
+      min-width:320px;
+      overflow-x:hidden;
+      background:var(--black);
+      color:var(--paper);
+      font-family:var(--serif);
+      font-weight:400;
+      line-height:1.65;
+      -webkit-font-smoothing:antialiased;
+      text-rendering:optimizeLegibility;
+    }
+    body::before{
+      content:"";
+      position:fixed;
+      inset:0;
+      z-index:999;
+      pointer-events:none;
+      opacity:.12;
+      background:
+        repeating-linear-gradient(0deg,rgba(255,255,255,.014) 0 1px,transparent 1px 4px),
+        radial-gradient(circle at 23% 17%,rgba(255,255,255,.035),transparent 30%),
+        radial-gradient(circle at 82% 74%,rgba(184,118,79,.026),transparent 26%);
+      mix-blend-mode:soft-light;
+    }
+    ::selection{background:var(--copper);color:#0b0806}
+    a{color:inherit}
+    button,input,select,textarea{font:inherit}
+    button{color:inherit}
+    img,svg{display:block;max-width:100%}
+    .skip{position:fixed;left:16px;top:12px;z-index:1000;transform:translateY(-160%);padding:10px 14px;background:var(--paper);color:var(--black);font:600 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;text-decoration:none}
+    .skip:focus{transform:none}
+    .eyebrow,.micro,.nav-link,.data-label{
+      font-family:var(--sans);
+      font-size:10px;
+      line-height:1.35;
+      letter-spacing:.28em;
+      text-transform:uppercase;
+    }
+    .eyebrow{color:var(--ash)}
+    .micro{color:var(--paper-soft)}
+    h1,h2,h3{font-weight:400;line-height:.98;letter-spacing:-.025em}
+    h2{font-size:clamp(42px,7vw,112px)}
+    h3{font-size:clamp(24px,3vw,44px)}
+    p{max-width:60ch}
+    .lede{font-size:clamp(19px,2vw,29px);line-height:1.52;color:#d2cabf}
+    .body-copy{font-family:var(--serif);font-size:clamp(16px,1.2vw,19px);line-height:1.9;color:var(--paper-soft)}
+    .rule{height:1px;background:var(--line);border:0}
+    .copper{color:var(--copper-bright)}
+    .reveal{opacity:0;transform:translateY(36px);transition:opacity 1.15s var(--ease),transform 1.15s var(--ease)}
+    .reveal.is-visible{opacity:1;transform:none}
+    .delay-1{transition-delay:.12s}.delay-2{transition-delay:.24s}.delay-3{transition-delay:.36s}
+
+    /* Navigation */
+    .nav{
+      position:fixed;
+      inset:0 0 auto;
+      z-index:100;
+      display:grid;
+      grid-template-columns:auto 1fr auto;
+      align-items:center;
+      min-height:86px;
+      padding:0 var(--gutter);
+      border-bottom:1px solid transparent;
+      transition:min-height .5s var(--ease),background .5s ease,border-color .5s ease,backdrop-filter .5s ease;
+    }
+    .nav.is-scrolled{min-height:66px;background:rgba(8,8,8,.82);border-color:rgba(255,255,255,.08);backdrop-filter:blur(18px) saturate(120%)}
+    .brand{text-decoration:none;display:inline-flex;flex-direction:column;gap:4px}
+    .brand strong{font:500 14px/1 var(--sans);letter-spacing:.62em;text-indent:.62em}
+    .brand small{font:500 7px/1 var(--sans);letter-spacing:.35em;color:var(--ash);text-indent:.35em}
+    .nav-links{justify-self:center;display:flex;gap:clamp(18px,2.4vw,42px)}
+    .nav-link{position:relative;color:var(--ash);text-decoration:none;letter-spacing:.18em;transition:color .35s ease}
+    .nav-link::after{content:"";position:absolute;left:0;bottom:-8px;width:100%;height:1px;background:var(--copper);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
+    .nav-link:hover,.nav-link:focus-visible,.nav-link.is-active{color:var(--paper)}
+    .nav-link:hover::after,.nav-link:focus-visible::after,.nav-link.is-active::after{transform:scaleX(1)}
+    .nav-view{justify-self:end;text-decoration:none;color:var(--paper);padding:11px 0;border-bottom:1px solid var(--copper);font:500 9px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase}
+    .page-progress{position:fixed;left:0;top:0;width:0;height:2px;background:var(--copper);z-index:110;box-shadow:0 0 14px rgba(184,118,79,.35)}
+
+    /* Hero */
+    .hero{
+      position:relative;
+      min-height:100svh;
+      padding:132px var(--gutter) 52px;
+      display:grid;
+      grid-template-columns:minmax(240px,.78fr) minmax(400px,1.34fr) minmax(250px,.88fr);
+      align-items:center;
+      gap:clamp(16px,3vw,64px);
+      isolation:isolate;
+    }
+    .hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 45% 48% at 53% 48%,rgba(143,146,151,.11),transparent 72%);z-index:-2}
+    .route-map{position:absolute;inset:7% -4% auto 0;width:108%;height:85%;z-index:-1;opacity:.24;overflow:visible}
+    .route-map .route{fill:none;stroke:#6f665d;stroke-width:1;stroke-dasharray:3 9}
+    .route-map .pulse{fill:none;stroke:var(--copper);stroke-width:1.2;stroke-dasharray:1 24;stroke-linecap:round;animation:linePulse 12s linear infinite}
+    .route-map circle{fill:var(--black);stroke:#70675e;stroke-width:1}
+    @keyframes linePulse{to{stroke-dashoffset:-300}}
+    .hero-copy{align-self:center;padding-top:4vh}
+    .hero-copy h1{font-size:clamp(54px,7.2vw,118px);margin:24px 0 34px;max-width:5.4ch}
+    .hero-copy .body-copy{max-width:35ch}
+    .hero-archive{display:flex;align-items:center;gap:14px;margin-top:48px}
+    .hero-archive i{display:block;width:44px;height:1px;background:var(--copper)}
+    .watch-stage{
+      position:relative;
+      width:min(46vw,630px);
+      justify-self:center;
+      perspective:1600px;
+      touch-action:pan-y;
+    }
+    .watch-stage::before{content:"";position:absolute;left:50%;top:52%;width:74%;height:70%;border-radius:50%;background:rgba(0,0,0,.72);filter:blur(55px);transform:translate(-45%,-42%) rotate(-10deg);z-index:-1}
+    .watch-stage svg{width:100%;filter:drop-shadow(24px 46px 50px rgba(0,0,0,.72));transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .85s var(--ease);will-change:transform}
+    .watch-stage.is-moving svg{transition:none}
+    .watch-face{transform-box:view-box;transform-origin:350px 430px;transition:transform 1s var(--ease),opacity .5s ease}
+    .watch-face-front{opacity:1;transform:rotateY(0deg)}
+    .watch-face-back{opacity:0;transform:rotateY(-88deg);pointer-events:none}
+    .watch-stage.is-back .watch-face-front{opacity:0;transform:rotateY(88deg);pointer-events:none}
+    .watch-stage.is-back .watch-face-back{opacity:1;transform:rotateY(0deg)}
+    .watch-caption{position:absolute;right:-2%;bottom:10%;display:flex;flex-direction:column;align-items:flex-end;gap:5px;pointer-events:none}
+    .watch-caption::before{content:"";position:absolute;right:0;bottom:calc(100% + 14px);width:1px;height:72px;background:linear-gradient(transparent,var(--copper))}
+    .watch-turn{position:absolute;left:50%;bottom:4.5%;transform:translateX(-50%);z-index:5;border:0;background:rgba(8,8,8,.66);backdrop-filter:blur(10px);padding:11px 15px;color:var(--paper-soft);cursor:pointer;font:500 8px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;white-space:nowrap;transition:color .35s ease,background .35s ease}
+    .watch-turn::before,.watch-turn::after{content:"";position:absolute;top:50%;width:27px;height:1px;background:var(--copper);opacity:.7}
+    .watch-turn::before{right:calc(100% + 8px)}.watch-turn::after{left:calc(100% + 8px)}
+    .watch-turn:hover,.watch-turn:focus-visible{color:var(--paper);background:rgba(20,17,14,.9)}
+    .hero-spec{align-self:center;padding-top:6vh}
+    .hero-spec h2{font-size:clamp(34px,4vw,62px);margin:20px 0 26px;max-width:8ch}
+    .hero-spec .body-copy{max-width:31ch}
+    .compare-control{margin-top:40px;display:flex;flex-direction:column;align-items:flex-start;gap:13px}
+    .compare-button{position:relative;border:0;border-bottom:1px solid var(--copper);background:transparent;padding:11px 0 10px;cursor:pointer;font:500 10px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase}
+    .compare-button::before{content:"";position:absolute;left:0;bottom:-1px;width:0;height:1px;background:var(--paper);transition:width .6s var(--ease)}
+    .compare-button:hover::before,.compare-button:focus-visible::before{width:100%}
+    .compare-status{min-height:14px;color:var(--ash);font:500 8px/1.4 var(--sans);letter-spacing:.18em;text-transform:uppercase}
+    .hero-data{
+      position:absolute;
+      left:var(--gutter);right:var(--gutter);bottom:34px;
+      display:grid;grid-template-columns:repeat(4,1fr);
+      border-top:1px solid var(--line);
+      padding-top:18px;
+    }
+    .hero-data div{display:flex;gap:14px;align-items:baseline}
+    .data-label{color:#5f5a53;font-size:8px}
+    .data-value{font:400 12px/1 var(--serif);color:var(--paper-soft)}
+
+    /* Thesis */
+    .thesis{min-height:80vh;display:grid;place-items:center;text-align:center;padding:150px var(--gutter);border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:linear-gradient(180deg,#090909,#0c0b0a 50%,#090909)}
+    .thesis blockquote{font-size:clamp(34px,5.8vw,88px);line-height:1.16;letter-spacing:-.035em;max-width:18ch}
+    .thesis blockquote em{font-weight:400;color:var(--copper-bright)}
+    .thesis cite{display:block;margin-top:38px;font-style:normal}
+
+    /* Story */
+    .story{padding:clamp(110px,17vw,240px) var(--gutter)}
+    .section-cap{display:grid;grid-template-columns:auto 1fr auto;gap:24px;align-items:center;margin-bottom:clamp(70px,10vw,140px)}
+    .section-cap .line{height:1px;background:var(--line)}
+    .story-head{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(60px,10vw,180px);align-items:end;margin-bottom:clamp(110px,16vw,220px)}
+    .story-head h2{max-width:7ch}
+    .story-head .lede{max-width:29ch;margin-left:auto}
+    .timeline{position:relative;max-width:1220px;margin:0 auto}
+    .timeline-rail{position:absolute;left:36%;top:0;bottom:0;width:1px;background:var(--line)}
+    .timeline-fill{position:absolute;left:36%;top:0;width:1px;height:0;background:linear-gradient(var(--copper),rgba(184,118,79,.08));box-shadow:0 0 12px rgba(184,118,79,.22)}
+    .moment{position:relative;display:grid;grid-template-columns:36% 64%;min-height:62vh;padding-bottom:12vh}
+    .moment:last-child{min-height:32vh;padding-bottom:0}
+    .moment-year{position:sticky;top:28vh;align-self:start;padding-right:clamp(28px,6vw,90px);text-align:right}
+    .moment-year .year{display:block;font-size:clamp(58px,8vw,126px);line-height:.8;letter-spacing:-.055em;color:#dfd7ca}
+    .moment-year .index{display:block;margin-top:24px;color:var(--copper)}
+    .moment-dot{position:absolute;left:36%;top:13px;width:11px;height:11px;border-radius:50%;background:var(--black);border:1px solid var(--copper);transform:translateX(-50%);transition:background .5s ease,box-shadow .5s ease;z-index:2}
+    .moment.is-current .moment-dot{background:var(--copper);box-shadow:0 0 0 7px rgba(184,118,79,.08),0 0 22px rgba(184,118,79,.42)}
+    .moment-copy{padding-left:clamp(34px,7vw,110px);max-width:700px}
+    .moment-place{color:var(--copper);margin-bottom:24px}
+    .moment-copy h3{margin-bottom:28px;max-width:13ch}
+    .moment-copy .body-copy{margin-bottom:20px}
+    .archive-note{margin-top:34px;padding:22px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:grid;grid-template-columns:130px 1fr;gap:24px;font:500 9px/1.7 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ash)}
+    .archive-note strong{color:var(--paper-soft);font-weight:500}
+
+    /* Product */
+    .timepiece{position:relative;padding:clamp(110px,16vw,230px) var(--gutter);background:#0b0b0b;border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden}
+    .timepiece::before{content:"43";position:absolute;right:-.02em;top:.1em;font:400 clamp(280px,45vw,760px)/.8 var(--serif);letter-spacing:-.09em;color:rgba(255,255,255,.018);pointer-events:none}
+    .product-title{position:relative;display:grid;grid-template-columns:1fr auto;align-items:end;gap:40px;margin-bottom:clamp(90px,12vw,170px)}
+    .product-title h2{font-size:clamp(74px,13vw,216px);line-height:.75;letter-spacing:-.065em}
+    .product-title h2 span{display:block;margin-left:12vw;color:transparent;-webkit-text-stroke:1px #817a70}
+    .price{text-align:right;font-size:clamp(24px,3vw,42px);line-height:1.1;white-space:nowrap}
+    .price small{display:block;margin-top:12px;color:var(--ash)}
+    .product-intro{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(60px,9vw,150px);align-items:start;margin-bottom:clamp(80px,10vw,140px)}
+    .product-intro .lede{max-width:26ch}
+    .product-intro .body-copy{max-width:45ch}
+    .spec-table{border-top:1px solid var(--line)}
+    .spec-row{display:grid;grid-template-columns:23% 31% 1fr;gap:24px;padding:28px 0;border-bottom:1px solid var(--line);align-items:start}
+    .spec-row .name{font-size:clamp(19px,2vw,30px);line-height:1.15}
+    .spec-row .value{font:500 10px/1.65 var(--sans);letter-spacing:.13em;text-transform:uppercase;color:var(--paper-soft)}
+    .spec-row .desc{font-size:15px;line-height:1.8;color:var(--ash)}
+
+    /* Signature */
+    .signature{padding:clamp(120px,18vw,260px) var(--gutter);display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(60px,10vw,170px);align-items:center;min-height:100vh}
+    .signature-copy h2{font-size:clamp(54px,8vw,124px);max-width:7ch;margin:25px 0 42px}
+    .signature-copy .body-copy+.body-copy{margin-top:20px}
+    .wire-figure{position:relative;aspect-ratio:1/1;border:1px solid var(--line);background:radial-gradient(circle at 50% 50%,#15120f,#0a0a0a 68%);overflow:hidden}
+    .wire-figure::after{content:"";position:absolute;inset:7%;border:1px solid rgba(255,255,255,.04);border-radius:50%}
+    .wire-figure svg{width:100%;height:100%}
+    #macroWire{transform-box:fill-box;transform-origin:center;transition:transform .72s var(--ease),filter .72s ease}
+    .wire-figure.is-flexed #macroWire{transform:scaleY(1.2);filter:drop-shadow(0 0 8px rgba(211,154,107,.5))}
+    .wire-caption{position:absolute;left:28px;right:28px;bottom:24px;display:flex;justify-content:space-between;color:var(--ash)}
+
+    /* Calibre */
+    .calibre{padding:clamp(110px,16vw,230px) var(--gutter);background:#0b0b0b;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+    .calibre-head{display:grid;grid-template-columns:1fr 1fr;gap:60px;margin-bottom:clamp(80px,10vw,150px);align-items:end}
+    .calibre-head h2{max-width:8ch}
+    .calibre-head .lede{max-width:27ch;margin-left:auto}
+    .calibre-grid{display:grid;grid-template-columns:minmax(420px,1.08fr) .92fr;gap:clamp(40px,8vw,130px);align-items:start}
+    .calibre-visual{position:sticky;top:12vh;min-height:76vh;display:grid;place-items:center}
+    .calibre-visual::before{content:"";position:absolute;width:82%;height:82%;border-radius:50%;background:radial-gradient(circle,rgba(184,118,79,.055),transparent 68%)}
+    .calibre-visual svg{width:min(100%,650px);height:auto;overflow:visible;filter:drop-shadow(0 34px 40px rgba(0,0,0,.56))}
+    .movement-layer{transition:transform 1.15s var(--ease),opacity .55s ease,filter .55s ease;transform-box:fill-box;transform-origin:center}
+    .movement-layer.is-muted{opacity:.16;filter:saturate(.2)}
+    .calibre-copy{padding-top:7vh}
+    .calibre-summary{padding-bottom:54px;border-bottom:1px solid var(--line);margin-bottom:8px}
+    .calibre-summary h3{font-size:clamp(36px,4.4vw,68px);margin:18px 0 26px;max-width:8ch}
+    .layer-button{width:100%;display:grid;grid-template-columns:46px 1fr auto;gap:16px;align-items:center;border:0;border-bottom:1px solid var(--line);background:transparent;text-align:left;padding:24px 0;cursor:pointer;color:var(--ash);transition:color .35s ease}
+    .layer-button .n{font:500 9px/1 var(--sans);letter-spacing:.2em;color:#5f5952}
+    .layer-button .title{font-size:clamp(18px,2vw,27px);line-height:1.1}
+    .layer-button .plus{font:300 18px/1 var(--sans);transition:transform .5s var(--ease),color .35s ease}
+    .layer-button .detail{grid-column:2/4;max-height:0;overflow:hidden;font-size:14px;line-height:1.8;color:var(--ash);transition:max-height .7s var(--ease),padding .7s var(--ease)}
+    .layer-button:hover,.layer-button:focus-visible,.layer-button.is-active{color:var(--paper)}
+    .layer-button.is-active .plus{transform:rotate(45deg);color:var(--copper)}
+    .layer-button.is-active .detail{max-height:120px;padding-top:8px}
+    .calibre-numbers{display:grid;grid-template-columns:repeat(5,1fr);gap:24px;margin-top:clamp(80px,10vw,140px);padding-top:34px;border-top:1px solid var(--line)}
+    .calibre-numbers strong{display:block;font-size:clamp(27px,3vw,48px);font-weight:400;line-height:1;margin-bottom:12px}
+
+    /* Craft */
+    .craft{padding:clamp(110px,17vw,250px) var(--gutter)}
+    .craft-head{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end;margin-bottom:clamp(90px,12vw,180px)}
+    .craft-head h2{max-width:7ch}
+    .craft-head .lede{max-width:29ch;margin-left:auto}
+    .craft-list{border-top:1px solid var(--line)}
+    .craft-item{display:grid;grid-template-columns:16% 31% 1fr;gap:clamp(22px,4vw,74px);padding:clamp(46px,7vw,88px) 0;border-bottom:1px solid var(--line);align-items:center}
+    .craft-num{font-size:clamp(64px,9vw,136px);line-height:.75;color:#24211e;letter-spacing:-.05em}
+    .craft-item h3{max-width:8ch}
+    .craft-body{display:grid;grid-template-columns:1fr 140px;gap:40px;align-items:center}
+    .material-disc{width:140px;height:140px;border-radius:50%;position:relative;box-shadow:0 24px 44px rgba(0,0,0,.4)}
+    .material-disc.tantalum{background:conic-gradient(from 40deg,#5e6268,#d1d2d1,#74787f,#dad9d6,#5f6268,#b3b5b7,#5e6268)}
+    .material-disc.enamel{background:radial-gradient(circle at 35% 27%,#47433f 0,#171716 18%,#030303 70%);border:1px solid #2c2925}
+    .material-disc.enamel::after{content:"";position:absolute;left:12%;right:12%;top:52%;height:1px;background:linear-gradient(90deg,transparent,var(--copper),var(--copper-bright),transparent);box-shadow:0 0 5px rgba(184,118,79,.35);transform:rotate(-8deg)}
+    .material-disc.steel{background:repeating-linear-gradient(100deg,#79828b 0 1px,#dbe0e1 1px 2px,#6b737b 2px 3px,#aeb5b8 3px 5px)}
+    .material-disc.rate{background:#10100f;border:1px solid #38342e}
+    .material-disc.rate::before{content:"±0.8";position:absolute;inset:0;display:grid;place-items:center;color:var(--paper);font-size:32px}
+    .material-disc.rate::after{content:"SECONDS / DAY";position:absolute;left:0;right:0;bottom:27px;text-align:center;color:var(--ash);font:500 7px/1 var(--sans);letter-spacing:.22em}
+
+    /* Ownership covenant */
+    .custody{position:relative;padding:clamp(120px,18vw,270px) var(--gutter);background:#0c0b0a;border-top:1px solid var(--line);overflow:hidden}
+    .custody::before{content:"R43";position:absolute;right:-.04em;top:.06em;color:rgba(255,255,255,.018);font:400 clamp(250px,44vw,720px)/.8 var(--serif);letter-spacing:-.08em;pointer-events:none}
+    .custody-intro{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:clamp(60px,10vw,170px);align-items:end;margin-bottom:clamp(90px,12vw,170px)}
+    .custody-intro h2{max-width:8ch}
+    .custody-intro .lede{max-width:29ch;margin-left:auto}
+    .custody-record{position:relative;display:grid;grid-template-columns:.82fr 1.18fr;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+    .serial-panel{min-height:430px;padding:clamp(40px,6vw,84px);display:flex;flex-direction:column;justify-content:space-between;border-right:1px solid var(--line);background:radial-gradient(circle at 40% 35%,rgba(184,118,79,.07),transparent 54%)}
+    .serial{font-size:clamp(58px,9vw,138px);line-height:.82;letter-spacing:-.05em}
+    .serial span{display:block;margin-top:18px;font:500 9px/1.5 var(--sans);letter-spacing:.3em;color:var(--copper);text-transform:uppercase}
+    .serial-rule{width:100%;height:1px;background:linear-gradient(90deg,var(--copper),transparent)}
+    .covenants{display:grid;grid-template-rows:repeat(3,1fr)}
+    .covenant{display:grid;grid-template-columns:48px 190px 1fr;gap:24px;align-items:start;padding:clamp(30px,4vw,54px);border-bottom:1px solid var(--line)}
+    .covenant:last-child{border-bottom:0}
+    .covenant .n{font:500 9px/1 var(--sans);letter-spacing:.2em;color:var(--copper)}
+    .covenant h3{font-size:clamp(20px,2vw,30px)}
+    .covenant p{font-size:14px;line-height:1.8;color:var(--ash)}
+
+    /* Viewing */
+    .viewing{min-height:100vh;padding:clamp(120px,17vw,240px) var(--gutter);display:grid;grid-template-columns:1fr 1fr;gap:clamp(70px,12vw,190px);align-items:center;background:#0b0a09;border-top:1px solid var(--line)}
+    .view-copy h2{font-size:clamp(60px,9vw,142px);max-width:7ch;margin:24px 0 38px}
+    .view-copy .body-copy{max-width:38ch}
+    .appointments{margin-top:48px;border-top:1px solid var(--line)}
+    .appointment{display:grid;grid-template-columns:100px 1fr;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);font:500 9px/1.6 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ash)}
+    .appointment span:last-child{color:var(--paper-soft)}
+    .form{position:relative}
+    .field{position:relative;margin-bottom:30px;padding-top:10px}
+    .field input,.field select,.field textarea{width:100%;border:0;border-bottom:1px solid #38342f;background:transparent;color:var(--paper);border-radius:0;padding:18px 0 13px;outline:0;font-size:18px;line-height:1.3}
+    .field select{appearance:none;cursor:pointer}
+    .field textarea{resize:vertical;min-height:58px}
+    .field label{position:absolute;left:0;top:29px;color:var(--ash);font:500 9px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;pointer-events:none;transition:transform .35s var(--ease),color .35s ease,font-size .35s ease}
+    .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--copper)}
+    .field input:focus+label,.field input:not(:placeholder-shown)+label,.field select:focus+label,.field select:valid+label,.field textarea:focus+label,.field textarea:not(:placeholder-shown)+label{transform:translateY(-23px);color:var(--copper);font-size:7px}
+    .field .chev{position:absolute;right:0;top:32px;color:var(--copper);pointer-events:none}
+    .submit{margin-top:18px;border:1px solid #51493f;background:transparent;padding:19px 27px;cursor:pointer;font:500 9px/1 var(--sans);letter-spacing:.25em;text-transform:uppercase;transition:background .45s ease,color .45s ease,border-color .45s ease}
+    .submit:hover,.submit:focus-visible{background:var(--paper);border-color:var(--paper);color:var(--black)}
+    .form-note{margin-top:22px;color:#625d55;font:500 8px/1.6 var(--sans);letter-spacing:.13em;text-transform:uppercase}
+    .ack{display:none;padding:48px 0;border-top:1px solid var(--copper);border-bottom:1px solid var(--line)}
+    .ack h3{margin-bottom:24px}
+    .ack.is-shown{display:block}
+
+    /* Footer */
+    footer{padding:80px var(--gutter) 44px;border-top:1px solid var(--line);background:var(--black)}
+    .footer-top{display:flex;justify-content:space-between;gap:40px;align-items:end;padding-bottom:58px}
+    .footer-mark{font:500 clamp(30px,5vw,70px)/1 var(--sans);letter-spacing:.5em;text-indent:.5em}
+    .footer-bottom{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;padding-top:25px;border-top:1px solid var(--line);color:#5f5a53}
+
+    @media(max-width:1100px){
+      .nav-links{display:none}
+      .hero{grid-template-columns:1fr 1.25fr;padding-top:110px;padding-bottom:128px}
+      .hero-copy{padding:0}.hero-copy h1{font-size:clamp(58px,9vw,100px)}
+      .watch-stage{width:min(58vw,590px)}
+      .hero-spec{grid-column:1/3;display:grid;grid-template-columns:.6fr 1fr auto;gap:30px;align-items:end;padding-top:0}
+      .hero-spec h2{margin:0}.hero-spec .body-copy{max-width:45ch}.compare-control{margin:0;align-items:flex-end}
+      .hero-data{grid-template-columns:repeat(2,1fr);row-gap:12px}
+      .calibre-grid{grid-template-columns:1fr 1fr;gap:46px}
+      .craft-item{grid-template-columns:14% 30% 1fr}
+    }
+    @media(max-width:820px){
+      .nav{min-height:68px}.nav-view{font-size:8px}.brand strong{font-size:12px}
+      .hero{display:flex;flex-direction:column;align-items:stretch;gap:48px;padding-top:110px;padding-bottom:175px}
+      .hero-copy{text-align:center;display:flex;flex-direction:column;align-items:center}.hero-copy h1{max-width:none}.hero-copy .body-copy{max-width:38ch}.hero-archive{margin-top:28px}
+      .watch-stage{width:min(88vw,560px);order:-1}.watch-caption{right:4%}
+      .hero-spec{display:flex;flex-direction:column;align-items:center;text-align:center}.hero-spec h2{max-width:none}.hero-spec .body-copy{max-width:38ch}.compare-control{align-items:center}
+      .hero-data{bottom:28px;grid-template-columns:1fr 1fr}.hero-data div{flex-direction:column;gap:4px}
+      .story-head,.product-intro,.signature,.calibre-head,.craft-head,.viewing{grid-template-columns:1fr}
+      .story-head .lede,.calibre-head .lede,.craft-head .lede{margin:0}
+      .timeline-rail,.timeline-fill{left:25%}.moment{grid-template-columns:25% 75%}.moment-dot{left:25%}.moment-year{padding-right:24px}.moment-year .year{font-size:clamp(42px,12vw,78px)}.moment-copy{padding-left:34px}
+      .product-title{grid-template-columns:1fr}.price{text-align:left}.product-title h2 span{margin-left:8vw}
+      .spec-row{grid-template-columns:30% 1fr}.spec-row .desc{grid-column:2}
+      .signature{min-height:auto}.wire-figure{max-width:620px}
+      .calibre-grid{grid-template-columns:1fr}.calibre-visual{position:relative;top:auto;min-height:auto}.calibre-copy{padding-top:30px}
+      .craft-item{grid-template-columns:90px 1fr}.craft-body{grid-column:2}.craft-num{font-size:70px}
+      .custody-intro{grid-template-columns:1fr}.custody-intro .lede{margin:0}.custody-record{grid-template-columns:1fr}.serial-panel{border-right:0;border-bottom:1px solid var(--line);min-height:330px}
+      .viewing{min-height:auto}.footer-top{align-items:flex-start;flex-direction:column}
+    }
+    @media(max-width:560px){
+      :root{--gutter:20px}
+      .nav-view{border:0;padding:0;max-width:78px;text-align:right;line-height:1.4}.brand small{display:none}
+      .hero{padding-top:94px}.hero-copy h1{font-size:17vw}.watch-stage{width:103vw;margin-left:-6vw}.watch-caption{display:none}
+      .hero-data{grid-template-columns:repeat(2,1fr)}
+      .section-cap{grid-template-columns:auto 1fr}.section-cap span:last-child{display:none}
+      .story-head{gap:40px}.timeline-rail,.timeline-fill{left:70px}.moment{grid-template-columns:70px 1fr;min-height:auto;padding-bottom:110px}.moment-dot{left:70px}.moment-year{position:relative;top:auto;padding-right:20px}.moment-year .year{font-size:32px;writing-mode:vertical-rl;transform:rotate(180deg);margin-left:auto}.moment-year .index{display:none}.moment-copy{padding-left:27px}.archive-note{grid-template-columns:1fr;gap:8px}
+      .product-title h2{font-size:22vw}.product-title h2 span{margin-left:0}.price{white-space:normal}.spec-row{grid-template-columns:1fr;gap:12px}.spec-row .desc{grid-column:1}
+      .calibre-numbers{grid-template-columns:repeat(2,1fr);row-gap:36px}.calibre-numbers div:last-child{grid-column:1/3}
+      .craft-item{grid-template-columns:62px 1fr}.craft-num{font-size:48px}.craft-body{grid-template-columns:1fr}.material-disc{width:120px;height:120px;margin-top:18px}
+      .covenant{grid-template-columns:32px 1fr;padding:28px 0}.covenant p{grid-column:2}.serial-panel{padding:34px 24px}
+      .appointment{grid-template-columns:1fr;gap:4px}.footer-mark{font-size:10vw}
+    }
+    @media(prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.route-map .pulse{animation:none}.watch-stage svg{transition:none}.movement-layer{transition:none}
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="page-progress" id="pageProgress" aria-hidden="true"></div>
+
+  <nav class="nav" id="nav" aria-label="Primary navigation">
+    <a class="brand" href="#top" aria-label="Tavrik, home"><strong>TAVRIK</strong><small>TBILISI · 1883</small></a>
+    <div class="nav-links">
+      <a class="nav-link" href="#archive">Archive</a>
+      <a class="nav-link" href="#timepiece">Relay No. 43</a>
+      <a class="nav-link" href="#calibre">Calibre T.43-1</a>
+      <a class="nav-link" href="#craft">Atelier</a>
+    </div>
+    <a class="nav-view" href="#viewing">Private viewing</a>
+  </nav>
+
+  <main id="main">
+    <header class="hero" id="top">
+      <svg class="route-map" viewBox="0 0 1600 860" aria-hidden="true">
+        <path class="route" d="M-40 570 C210 560 315 458 505 472 S820 540 1010 382 1320 268 1650 304"/>
+        <path class="pulse" d="M-40 570 C210 560 315 458 505 472 S820 540 1010 382 1320 268 1650 304"/>
+        <circle cx="142" cy="553" r="5"/><circle cx="505" cy="472" r="5"/><circle cx="1010" cy="382" r="5"/><circle cx="1452" cy="288" r="5"/>
+        <text x="125" y="584" fill="#756d64" font-family="Arial" font-size="10" letter-spacing="4">POTI</text>
+        <text x="482" y="503" fill="#756d64" font-family="Arial" font-size="10" letter-spacing="4">TIFLIS</text>
+        <text x="985" y="413" fill="#756d64" font-family="Arial" font-size="10" letter-spacing="4">GANJA</text>
+        <text x="1425" y="319" fill="#756d64" font-family="Arial" font-size="10" letter-spacing="4">BAKU</text>
+      </svg>
+
+      <div class="hero-copy reveal is-visible">
+        <span class="eyebrow">Linekeepers · Tiflis, 1883</span>
+        <h1>Time arrived<br>by wire.</h1>
+        <p class="body-copy">Before a railway could carry people across the Caucasus, someone had to carry the same second to every station on it.</p>
+        <div class="hero-archive"><i></i><span class="micro">A watch descended from that work</span></div>
+      </div>
+
+      <figure class="watch-stage reveal is-visible delay-1" id="watchStage" aria-labelledby="watchTitle watchDesc">
+        <svg id="heroWatch" viewBox="0 0 700 860" role="img">
+          <title id="watchTitle">TAVRIK Relay No. 43 in tantalum</title>
+          <desc id="watchDesc">A dark enamel wristwatch with applied indices, polished hands and two central seconds hands used as a line comparator.</desc>
+          <defs>
+            <linearGradient id="strap" x1="0" x2="1">
+              <stop offset="0" stop-color="#080808"/><stop offset=".2" stop-color="#24201d"/><stop offset=".48" stop-color="#3b312b"/><stop offset=".7" stop-color="#201c19"/><stop offset="1" stop-color="#060606"/>
+            </linearGradient>
+            <linearGradient id="tan" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#e6e5e1"/><stop offset=".12" stop-color="#8f9399"/><stop offset=".31" stop-color="#d1d2d1"/><stop offset=".49" stop-color="#555a60"/><stop offset=".69" stop-color="#c7c8c7"/><stop offset=".86" stop-color="#686c72"/><stop offset="1" stop-color="#d7d6d2"/>
+            </linearGradient>
+            <linearGradient id="tanDark" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#4b4e52"/><stop offset=".42" stop-color="#929599"/><stop offset=".52" stop-color="#e2e1dd"/><stop offset=".64" stop-color="#686c71"/><stop offset="1" stop-color="#34373b"/>
+            </linearGradient>
+            <radialGradient id="dial" cx="34%" cy="25%" r="82%">
+              <stop offset="0" stop-color="#34302c"/><stop offset=".24" stop-color="#1b1917"/><stop offset=".62" stop-color="#0b0b0a"/><stop offset="1" stop-color="#020202"/>
+            </radialGradient>
+            <linearGradient id="hand" x1="0" x2="1">
+              <stop offset="0" stop-color="#737b82"/><stop offset=".48" stop-color="#f0eee8"/><stop offset=".54" stop-color="#676e75"/><stop offset="1" stop-color="#c8c9c7"/>
+            </linearGradient>
+            <linearGradient id="copperGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#f0bd8c"/><stop offset=".35" stop-color="#a9633f"/><stop offset=".66" stop-color="#d69264"/><stop offset="1" stop-color="#6e3324"/>
+            </linearGradient>
+            <linearGradient id="backGold" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#e5d2a2"/><stop offset=".27" stop-color="#8b7851"/><stop offset=".5" stop-color="#d8c28d"/><stop offset=".76" stop-color="#66583c"/><stop offset="1" stop-color="#bca574"/>
+            </linearGradient>
+            <linearGradient id="backSteel" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#edf0ed"/><stop offset=".32" stop-color="#70777e"/><stop offset=".55" stop-color="#d8dbd8"/><stop offset=".82" stop-color="#555d64"/><stop offset="1" stop-color="#c8ccc9"/>
+            </linearGradient>
+            <radialGradient id="backGear" cx="38%" cy="32%" r="70%">
+              <stop offset="0" stop-color="#efd083"/><stop offset=".55" stop-color="#a17534"/><stop offset="1" stop-color="#5c411d"/>
+            </radialGradient>
+            <radialGradient id="glass" cx="25%" cy="15%" r="76%">
+              <stop offset="0" stop-color="rgba(255,255,255,.14)"/><stop offset=".25" stop-color="rgba(255,255,255,.03)"/><stop offset=".55" stop-color="rgba(255,255,255,0)"/>
+            </radialGradient>
+            <filter id="shadow" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#000" flood-opacity=".7"/></filter>
+            <filter id="handShadow" x="-60%" y="-60%" width="220%" height="220%"><feDropShadow dx="2" dy="4" stdDeviation="3" flood-color="#000" flood-opacity=".8"/></filter>
+            <clipPath id="dialClip"><circle cx="350" cy="430" r="222"/></clipPath>
+          </defs>
+
+          <g id="watchFront" class="watch-face watch-face-front">
+          <!-- hand-stitched cordovan strap -->
+          <path d="M260 270 L278 32 Q280 12 300 8 L400 8 Q420 12 422 32 L440 270 Z" fill="url(#strap)"/>
+          <path d="M260 590 L278 828 Q280 848 300 852 L400 852 Q420 848 422 828 L440 590 Z" fill="url(#strap)"/>
+          <path d="M292 256 L307 38 M408 256 L393 38 M292 604 L307 822 M408 604 L393 822" fill="none" stroke="#857265" stroke-width="1.2" stroke-dasharray="2 8" opacity=".55"/>
+          <path d="M280 254 L294 34 M420 254 L406 34 M280 606 L294 826 M420 606 L406 826" fill="none" stroke="#0a0909" stroke-width="3" opacity=".8"/>
+
+          <!-- long faceted lugs -->
+          <g filter="url(#shadow)">
+            <path d="M178 299 C184 238 202 178 228 128 Q235 114 251 121 L281 246 L253 292 Z" fill="url(#tanDark)"/>
+            <path d="M522 299 C516 238 498 178 472 128 Q465 114 449 121 L419 246 L447 292 Z" fill="url(#tanDark)"/>
+            <path d="M178 561 C184 622 202 682 228 732 Q235 746 251 739 L281 614 L253 568 Z" fill="url(#tanDark)"/>
+            <path d="M522 561 C516 622 498 682 472 732 Q465 746 449 739 L419 614 L447 568 Z" fill="url(#tanDark)"/>
+            <g fill="none" stroke="#eeece6" stroke-linecap="round" opacity=".48">
+              <path d="M188 291 C195 235 211 183 234 137"/><path d="M512 291 C505 235 489 183 466 137"/>
+              <path d="M188 569 C195 625 211 677 234 723"/><path d="M512 569 C505 625 489 677 466 723"/>
+            </g>
+          </g>
+
+          <!-- comparator pusher at eight -->
+          <g transform="translate(103 535) rotate(-25)" filter="url(#shadow)">
+            <rect x="0" y="-17" width="48" height="34" rx="12" fill="url(#tanDark)"/>
+            <rect x="-8" y="-12" width="16" height="24" rx="5" fill="#787b80"/>
+            <path d="M15 -10 V10 M21 -11 V11 M27 -11 V11 M33 -10 V10" stroke="#3f4246" stroke-width="1"/>
+          </g>
+
+          <!-- crown -->
+          <g filter="url(#shadow)">
+            <rect x="608" y="405" width="20" height="50" rx="4" fill="#6f7277"/>
+            <rect x="624" y="391" width="48" height="78" rx="11" fill="url(#tanDark)"/>
+            <path d="M632 397 V463 M640 393 V467 M648 392 V468 M656 393 V467 M664 397 V463" stroke="#3b3e42" stroke-width="2"/>
+            <rect x="624" y="391" width="48" height="78" rx="11" fill="none" stroke="#e9e7e1" opacity=".35"/>
+            <circle cx="672" cy="430" r="10" fill="#27292c"/><path d="M667 430h10M672 425v10" stroke="#b8764f" stroke-width="1"/>
+          </g>
+
+          <!-- case and bezel -->
+          <circle cx="350" cy="430" r="288" fill="#33363a" filter="url(#shadow)"/>
+          <circle cx="350" cy="430" r="285" fill="url(#tan)"/>
+          <path d="M157 220 A285 285 0 0 1 352 145" fill="none" stroke="#fff" stroke-width="2" opacity=".38"/>
+          <path d="M541 640 A285 285 0 0 1 632 424" fill="none" stroke="#f3f0e8" stroke-width="2" opacity=".26"/>
+          <circle cx="350" cy="430" r="265" fill="#45484d"/>
+          <circle cx="350" cy="430" r="261" fill="url(#tanDark)"/>
+          <circle cx="350" cy="430" r="246" fill="#111213"/>
+          <circle cx="350" cy="430" r="241" fill="#050505" stroke="#787b7e" stroke-width="1.2"/>
+          <circle cx="350" cy="430" r="230" fill="url(#dial)"/>
+
+          <!-- dial architecture, populated by JS -->
+          <g clip-path="url(#dialClip)"><g id="dialTexture"></g></g>
+          <g id="minuteTrack"></g>
+          <g id="hourIndices"></g>
+          <g id="wireIndex"></g>
+
+          <!-- text -->
+          <text x="350" y="344" text-anchor="middle" fill="#ded8cd" font-family="Helvetica Neue,Arial,sans-serif" font-size="22" font-weight="500" letter-spacing="9">TAVRIK</text>
+          <text x="350" y="367" text-anchor="middle" fill="#766e65" font-family="Helvetica Neue,Arial,sans-serif" font-size="8" letter-spacing="4.6">TBILISI</text>
+          <text x="350" y="535" text-anchor="middle" fill="#786f66" font-family="Helvetica Neue,Arial,sans-serif" font-size="8" letter-spacing="3.2">LINE COMPARATOR</text>
+          <text x="350" y="552" text-anchor="middle" fill="#655e57" font-family="Helvetica Neue,Arial,sans-serif" font-size="7" letter-spacing="2.3">CAL. T.43-1</text>
+
+          <!-- hands -->
+          <g filter="url(#handShadow)">
+            <g id="hourHand" style="transform-origin:350px 430px">
+              <path d="M350 444 L341 429 L344 313 L350 289 L356 313 L359 429 Z" fill="url(#hand)"/>
+              <path d="M350 304 V429" stroke="#24272b" stroke-width="2" opacity=".7"/>
+            </g>
+            <g id="minuteHand" style="transform-origin:350px 430px">
+              <path d="M350 449 L341 431 L345 244 L350 220 L355 244 L359 431 Z" fill="url(#hand)"/>
+              <path d="M350 235 V430" stroke="#24272b" stroke-width="2" opacity=".7"/>
+            </g>
+            <g id="runningSeconds" style="transform-origin:350px 430px">
+              <path d="M348.6 463 L349.1 203 L350.9 203 L351.4 463 Z" fill="#d8d7d2"/>
+              <circle cx="350" cy="207" r="5" fill="none" stroke="#d8d7d2" stroke-width="1.5"/>
+              <path d="M350 458 L350 481" stroke="#d8d7d2" stroke-width="2"/>
+            </g>
+            <g id="witnessSeconds" style="transform-origin:350px 430px">
+              <path d="M349.1 462 L349.4 213 L350.6 213 L350.9 462 Z" fill="url(#copperGrad)"/>
+              <path d="M343 220 Q350 208 357 220 Q350 224 343 220Z" fill="url(#copperGrad)"/>
+              <circle cx="350" cy="430" r="9" fill="url(#copperGrad)"/>
+              <circle cx="350" cy="430" r="3" fill="#15120f"/>
+            </g>
+            <circle cx="350" cy="430" r="5.2" fill="#d8d7d2"/>
+            <circle cx="350" cy="430" r="1.8" fill="#111"/>
+          </g>
+
+          <!-- sapphire -->
+          <circle cx="350" cy="430" r="237" fill="url(#glass)" pointer-events="none"/>
+          <path d="M190 325 Q260 190 450 210 Q315 235 227 363 Z" fill="#fff" opacity=".028" clip-path="url(#dialClip)" pointer-events="none"/>
+          <circle cx="350" cy="430" r="239" fill="none" stroke="#f6f1e8" opacity=".16"/>
+          </g>
+
+          <!-- calibre side -->
+          <g id="watchBack" class="watch-face watch-face-back">
+            <path d="M260 270 L278 32 Q280 12 300 8 L400 8 Q420 12 422 32 L440 270 Z" fill="url(#strap)"/>
+            <path d="M260 590 L278 828 Q280 848 300 852 L400 852 Q420 848 422 828 L440 590 Z" fill="url(#strap)"/>
+            <path d="M292 256 L307 38 M408 256 L393 38 M292 604 L307 822 M408 604 L393 822" fill="none" stroke="#857265" stroke-width="1.2" stroke-dasharray="2 8" opacity=".55"/>
+            <g filter="url(#shadow)">
+              <path d="M178 299 C184 238 202 178 228 128 Q235 114 251 121 L281 246 L253 292 Z" fill="url(#tanDark)"/>
+              <path d="M522 299 C516 238 498 178 472 128 Q465 114 449 121 L419 246 L447 292 Z" fill="url(#tanDark)"/>
+              <path d="M178 561 C184 622 202 682 228 732 Q235 746 251 739 L281 614 L253 568 Z" fill="url(#tanDark)"/>
+              <path d="M522 561 C516 622 498 682 472 732 Q465 746 449 739 L419 614 L447 568 Z" fill="url(#tanDark)"/>
+            </g>
+            <circle cx="350" cy="430" r="288" fill="#35383c" filter="url(#shadow)"/>
+            <circle cx="350" cy="430" r="285" fill="url(#tan)"/>
+            <path d="M157 220 A285 285 0 0 1 352 145" fill="none" stroke="#fff" stroke-width="2" opacity=".38"/>
+            <circle cx="350" cy="430" r="258" fill="#202225" stroke="#d8d6d0" stroke-width="1.2"/>
+            <circle cx="350" cy="430" r="246" fill="#0b0c0d" stroke="#666a6e" stroke-width="2"/>
+            <circle cx="350" cy="430" r="230" fill="url(#backGold)"/>
+            <circle cx="350" cy="430" r="224" fill="#171819" stroke="#756849" stroke-width="2"/>
+
+            <!-- frosted main plate and train -->
+            <path d="M185 376 C198 278 280 217 377 221 C474 226 533 299 519 389 C510 447 463 484 407 506 C343 532 263 518 216 470 C189 442 179 409 185 376Z" fill="url(#backGold)" stroke="#ead9a9" stroke-width="1.6"/>
+            <path d="M198 370 Q344 258 499 369 M218 463 Q351 522 478 444" fill="none" stroke="#6c5d3f" stroke-width="1.2" opacity=".65"/>
+            <g id="casebackTrain"></g>
+
+            <!-- comparator bridge -->
+            <path d="M185 334 Q247 244 349 248 Q424 250 487 306 L456 345 Q397 303 336 310 Q267 315 220 369Z" fill="#d2bb83" stroke="#f0dfb2" stroke-width="1.8"/>
+            <path d="M221 341 Q337 275 454 326" fill="none" stroke="#776543" stroke-width="1"/>
+            <g transform="translate(326 377)">
+              <circle r="68" fill="#151719" stroke="url(#backSteel)" stroke-width="5"/>
+              <path d="M0 -50 C22 -51 28 -28 15 -14 C31 5 16 29 -4 26 C-24 42 -45 24 -35 3 C-50 -14 -38 -36 -17 -34 C-12 -46 -6 -50 0 -50Z" fill="none" stroke="url(#copperGrad)" stroke-width="4"/>
+              <circle r="13" fill="url(#backSteel)"/><circle r="5" fill="#231b17"/>
+            </g>
+
+            <!-- balance and hairspring -->
+            <g transform="translate(435 446)">
+              <circle r="80" fill="#0f1011" stroke="url(#backSteel)" stroke-width="8"/>
+              <circle r="62" fill="none" stroke="#bb8b4e" stroke-width="3"/>
+              <g fill="#d0a15d"><circle cy="-62" r="6"/><circle cx="62" r="6"/><circle cy="62" r="6"/><circle cx="-62" r="6"/></g>
+              <path d="M0 0 C18 0 22 -20 7 -31 C-15 -46 -36 -18 -21 4 C-4 25 27 18 31 -8 C36 -39 6 -59 -22 -47" fill="none" stroke="#7890ad" stroke-width="2"/>
+              <circle r="10" fill="url(#backSteel)"/>
+            </g>
+
+            <!-- engraving and screws -->
+            <g fill="#2b271f" stroke="#f0dba9" stroke-width="1"><circle cx="218" cy="297" r="7"/><circle cx="480" cy="299" r="7"/><circle cx="218" cy="491" r="7"/><circle cx="382" cy="545" r="7"/></g>
+            <text x="350" y="598" text-anchor="middle" fill="#cbb989" font-family="Helvetica Neue,Arial,sans-serif" font-size="11" letter-spacing="5">TAVRIK · T.43-1</text>
+            <text x="350" y="618" text-anchor="middle" fill="#786d56" font-family="Helvetica Neue,Arial,sans-serif" font-size="8" letter-spacing="3">NO. 07 / 18 · TBILISI</text>
+            <path d="M194 305 A226 226 0 0 1 504 298" fill="none" id="backArc"/>
+            <text fill="#84775d" font-family="Helvetica Neue,Arial,sans-serif" font-size="7" letter-spacing="2.4"><textPath href="#backArc" startOffset="17%">THIRTY-SIX JEWELS · ADJUSTED SIX POSITIONS · 78 HOURS</textPath></text>
+            <circle cx="350" cy="430" r="246" fill="url(#glass)" opacity=".3" pointer-events="none"/>
+            <circle cx="350" cy="430" r="246" fill="none" stroke="#f6f1e8" opacity=".2"/>
+          </g>
+        </svg>
+        <figcaption class="watch-caption"><span class="micro">Relay No. 43</span><span class="eyebrow">Tantalum · 39.4 mm</span></figcaption>
+        <button class="watch-turn" id="watchTurn" type="button" aria-pressed="false">View calibre side</button>
+      </figure>
+
+      <div class="hero-spec reveal is-visible delay-2">
+        <span class="eyebrow">Calibre T.43-1</span>
+        <h2>Compare<br>one second<br>with another.</h2>
+        <p class="body-copy">A pale hand carries time. A copper hand can hold it. The distance between them is the error you came to measure.</p>
+        <div class="compare-control">
+          <button class="compare-button" id="compareButton" type="button" aria-pressed="false">Hold the witness hand</button>
+          <span class="compare-status" id="compareStatus" aria-live="polite">Both seconds are travelling together</span>
+        </div>
+      </div>
+
+      <div class="hero-data" aria-label="Watch highlights">
+        <div><span class="data-label">Reference</span><span class="data-value">R43 · TA</span></div>
+        <div><span class="data-label">Production</span><span class="data-value">18 pieces / year</span></div>
+        <div><span class="data-label">Reserve</span><span class="data-value">78 hours</span></div>
+        <div><span class="data-label">Price</span><span class="data-value">₹ 15,00,000</span></div>
+      </div>
+    </header>
+
+    <section class="thesis" aria-labelledby="thesis-copy">
+      <div>
+        <blockquote class="reveal" id="thesis-copy">A station clock could be correct<br>and still make a train <em>late.</em></blockquote>
+        <cite class="eyebrow reveal delay-1">Aram Tavrik · Line Ledger 43 · 12 May 1883</cite>
+      </div>
+    </section>
+
+    <section class="story" id="archive" aria-labelledby="archive-title">
+      <div class="section-cap reveal"><span class="eyebrow">I · The archive</span><i class="line"></i><span class="eyebrow">1872 — 2026</span></div>
+      <div class="story-head">
+        <h2 class="reveal" id="archive-title">The same second,<br>638 kilometres apart.</h2>
+        <p class="lede reveal delay-1">The Tavriks were not watchmakers. They were the people called when Poti said noon, Tiflis said twelve-oh-one, and the Baku night train had already left.</p>
+      </div>
+
+      <div class="timeline" id="timeline">
+        <div class="timeline-rail" aria-hidden="true"></div>
+        <div class="timeline-fill" id="timelineFill" aria-hidden="true"></div>
+
+        <article class="moment reveal">
+          <div class="moment-year"><span class="year">1872</span><span class="index eyebrow">Ledger 01</span></div><i class="moment-dot" aria-hidden="true"></i>
+          <div class="moment-copy">
+            <div class="moment-place eyebrow">7 October · Poti–Tiflis Railway · Tiflis Junction</div>
+            <h3>Seven clocks and one boy with a key.</h3>
+            <p class="body-copy">When the first passenger timetable was posted on the Poti–Tiflis line, nineteen-year-old Aram Tavrik was the junior brassworker in the junction telegraph room. His morning work was unremarkable: unlock seven English station regulators, wind them, and compare each against the noon signal sent east from Poti.</p>
+            <p class="body-copy">What troubled him was not that the clocks differed. It was that they differed by a pattern. The farther a signal travelled through damp relay boxes and hand-soldered joins, the later it arrived.</p>
+            <div class="archive-note"><span>Object 01.7</span><strong>Nickel winding key · initials A.T. · telegraph stores issue stamp 4/72</strong></div>
+          </div>
+        </article>
+
+        <article class="moment reveal">
+          <div class="moment-year"><span class="year">1883</span><span class="index eyebrow">Ledger 43</span></div><i class="moment-dot" aria-hidden="true"></i>
+          <div class="moment-copy">
+            <div class="moment-place eyebrow">12 May · Line Table 43 · Tiflis to Baku</div>
+            <h3>The hand that was allowed to wait.</h3>
+            <p class="body-copy">The Baku extension added forty-one relay points and a second railway time zone. Aram built a comparator with two co-axial seconds hands. One continued with the master regulator. The other could be stopped at the instant the telegraph click arrived. Their separation made the line’s delay visible without ever arresting the clock.</p>
+            <p class="body-copy">At 21:00 that night, the copper hand stopped 0.43 seconds behind the pale one. Aram drew a box around the number. The telegraph office called the instrument Line Table 43. The family called the room behind its battery bank their workshop.</p>
+            <div class="archive-note"><span>Rate 21:00</span><strong>Tiflis master to Baku terminus · 638 km · 41 relays · mean delay 0.43 s</strong></div>
+          </div>
+        </article>
+
+        <article class="moment reveal">
+          <div class="moment-year"><span class="year">1902</span><span class="index eyebrow">Ledger 91</span></div><i class="moment-dot" aria-hidden="true"></i>
+          <div class="moment-copy">
+            <div class="moment-place eyebrow">17 Elizavetinskaya Street · Tiflis</div>
+            <h3>Mariam writes everything down.</h3>
+            <p class="body-copy">Aram’s daughter Mariam Tavrik took the rate bench on 4 February 1902. She changed the workshop’s habit from weekly averages to individual readings: station, weather, relay count, arrival error, correction made. In thirty-two years she entered 113,706 comparisons in eight linen-bound volumes.</p>
+            <p class="body-copy">Her handwriting becomes smaller during winter, when the cotton-insulated wire took on moisture and the corrections multiplied. The present dial lettering follows the capitals on her title pages.</p>
+            <div class="archive-note"><span>Volume VIII</span><strong>2,184 pages · iron-gall ink · final entry 31 December 1933, 23:58</strong></div>
+          </div>
+        </article>
+
+        <article class="moment reveal">
+          <div class="moment-year"><span class="year">1921</span><span class="index eyebrow">Apparatus 43</span></div><i class="moment-dot" aria-hidden="true"></i>
+          <div class="moment-copy">
+            <div class="moment-place eyebrow">3 December · Transcaucasian Railway Inventory</div>
+            <h3>The workshop disappears. The work does not.</h3>
+            <p class="body-copy">The rate room was absorbed into the state railway and every tool received a number. The Tavrik name was planed from the comparator’s mahogany case; a brass plate reading <em>Railway Apparatus 43</em> replaced it. Mariam stayed as chief ratekeeper because nobody else knew why the Baku line gained three tenths in rain.</p>
+            <p class="body-copy">For the next forty-seven years the family made no object bearing its name. They kept the line correct.</p>
+            <div class="archive-note"><span>Inventory 1921/6</span><strong>Comparator, paired seconds · state asset 0043 · operator: M. A. Tavrik</strong></div>
+          </div>
+        </article>
+
+        <article class="moment reveal">
+          <div class="moment-year"><span class="year">1948</span><span class="index eyebrow">Cabinet 6</span></div><i class="moment-dot" aria-hidden="true"></i>
+          <div class="moment-copy">
+            <div class="moment-place eyebrow">Navtlughi Depot · Telephone Exchange</div>
+            <h3>A clock kept alive inside a cupboard.</h3>
+            <p class="body-copy">Electrification made the mechanical master regulator officially redundant. Ratekeeper Ana Tavrik moved it sixteen metres into the telephone exchange and fitted it inside Battery Cabinet 6, behind two rows of disconnected fuses. Every Friday before dawn she opened the doors, wound it, and copied its rate onto a card.</p>
+            <p class="body-copy">The regulator continued to send an unofficial comparison pulse until June 1968. Forty-six years of cards were found in the cabinet’s false back when the exchange was cleared in 1993.</p>
+            <div class="archive-note"><span>Card 1948/11</span><strong>“Do not connect. Time standard within.” · pencil, in Ana Tavrik’s hand</strong></div>
+          </div>
+        </article>
+
+        <article class="moment reveal">
+          <div class="moment-year"><span class="year">2026</span><span class="index eyebrow">Reference R43</span></div><i class="moment-dot" aria-hidden="true"></i>
+          <div class="moment-copy">
+            <div class="moment-place eyebrow">21 Atoneli Street · Tbilisi</div>
+            <h3>The comparator becomes small enough to wear.</h3>
+            <p class="body-copy">In 2019, mechanical engineer Eka Tavrik and watchmaker Sandro Meskhi rebuilt the paired-hand mechanism from Mariam’s section drawings. Seven prototypes followed. The eighth held a two-tenths reading after ten thousand resets.</p>
+            <p class="body-copy">Relay No. 43 is the first Tavrik object in one hundred and five years. It is assembled by five people, in the city where the line once began.</p>
+            <div class="archive-note"><span>Annual work</span><strong>18 watches · 1 calibre · no collections, variants, or boutique editions</strong></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="timepiece" id="timepiece" aria-labelledby="timepiece-title">
+      <div class="section-cap reveal"><span class="eyebrow">II · The timepiece</span><i class="line"></i><span class="eyebrow">Reference R43 · TA</span></div>
+      <div class="product-title">
+        <h2 class="reveal" id="timepiece-title">RELAY <span>NO. 43</span></h2>
+        <div class="price reveal delay-1">₹ 15,00,000<small class="eyebrow">Indian duties & fifth-year service included</small></div>
+      </div>
+      <div class="product-intro">
+        <p class="lede reveal">Not a chronograph. Not a second time zone. An instrument for seeing whether two versions of now agree.</p>
+        <div class="reveal delay-1">
+          <p class="body-copy">Press the pusher at eight and the copper witness hand waits while the pale seconds hand continues. Read the distance between them to one fifth of a second. Press again and the witness returns—not backwards, but forward, taking the shortest path to the present.</p>
+          <p class="body-copy" style="margin-top:20px">It is a railway comparator reduced from forty-six centimetres to 39.4 millimetres, and finished as though utility were the most expensive material in the room.</p>
+        </div>
+      </div>
+      <div class="spec-table reveal">
+        <div class="spec-row"><span class="eyebrow">Movement</span><span class="name">Calibre T.43-1</span><span class="value">Manual · 3 Hz · 78 h</span><span class="desc">In-house, 312 components, 36 jewels. Free-sprung balance, twin barrels in series, instantaneous comparator return.</span></div>
+        <div class="spec-row"><span class="eyebrow">Complication</span><span class="name">Line Comparator</span><span class="value">Dual central seconds · 1/5 s</span><span class="desc">Column-wheel controlled. Copper witness hand can be arrested independently and reunited without disturbing the going train.</span></div>
+        <div class="spec-row"><span class="eyebrow">Case</span><span class="name">Tantalum 99.95</span><span class="value">39.4 × 11.1 mm · 50 m</span><span class="desc">Cold-worked from a single billet. Circular satin flanks, black-polished bezel lip, box sapphire front and back.</span></div>
+        <div class="spec-row"><span class="eyebrow">Dial</span><span class="name">Silver & enamel</span><span class="value">3 firings · 810 °C</span><span class="desc">Solid silver base, relief-engraved line map, three layers of translucent charcoal grand feu enamel, applied tantalum markers.</span></div>
+        <div class="spec-row"><span class="eyebrow">Delivery</span><span class="name">Eighteen a year</span><span class="value">Numbered by rate ledger</span><span class="desc">Each watch is timed for 43 days. Its handwritten daily comparison leaves Tbilisi with the watch; a carbon copy remains in Ledger I.</span></div>
+      </div>
+    </section>
+
+    <section class="signature" aria-labelledby="signature-title">
+      <div class="signature-copy">
+        <span class="eyebrow reveal">The signature · second 43</span>
+        <h2 class="reveal" id="signature-title">A wire that<br>moves.</h2>
+        <p class="body-copy reveal">At the forty-third second, the enamel track opens by 0.18 millimetres. A beryllium-copper filament crosses the gap between two solid-gold terminals. It is not an applied ornament. It passes through the dial and becomes the visible arm of the comparator’s reset spring.</p>
+        <p class="body-copy reveal">Press the pusher and the line flexes. Press again and it straightens as the copper hand catches the present. No other watch places a working spring through its dial. We do it because Line 43 was never a metaphor. It was a circuit.</p>
+        <p class="micro reveal" style="margin-top:34px">0.055 mm filament · 0.28 mm travel · tested 50,000 cycles</p>
+      </div>
+      <figure class="wire-figure reveal delay-1" aria-label="Macro diagram of the live copper line at the forty-third second">
+        <svg viewBox="0 0 640 640" aria-hidden="true">
+          <defs>
+            <radialGradient id="enamelMacro" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#413a34"/><stop offset=".25" stop-color="#191715"/><stop offset="1" stop-color="#050505"/></radialGradient>
+            <linearGradient id="wireMacro" x1="0" x2="1"><stop offset="0" stop-color="#6b3424"/><stop offset=".33" stop-color="#e6a975"/><stop offset=".62" stop-color="#a55f3b"/><stop offset="1" stop-color="#efba88"/></linearGradient>
+            <filter id="wireGlow"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          </defs>
+          <circle cx="320" cy="320" r="270" fill="url(#enamelMacro)" stroke="#39332d"/>
+          <g opacity=".2" fill="none" stroke="#b3a698" stroke-width=".8"><circle cx="320" cy="320" r="232"/><circle cx="320" cy="320" r="198"/><circle cx="320" cy="320" r="162"/><path d="M92 298 Q210 280 310 320 T548 342"/><path d="M104 350 Q230 328 322 358 T536 332"/></g>
+          <rect x="96" y="288" width="112" height="64" rx="6" fill="#b08c59" stroke="#f2d5a6" opacity=".92"/>
+          <rect x="432" y="288" width="112" height="64" rx="6" fill="#b08c59" stroke="#f2d5a6" opacity=".92"/>
+          <circle cx="176" cy="320" r="11" fill="#2a2017"/><circle cx="464" cy="320" r="11" fill="#2a2017"/>
+          <path id="macroWire" d="M176 320 C242 290 286 352 344 320 S424 298 464 320" fill="none" stroke="url(#wireMacro)" stroke-width="5" stroke-linecap="round" filter="url(#wireGlow)"/>
+          <path d="M320 101 L320 164" stroke="#d8d2c9" stroke-width="2"/><text x="320" y="88" text-anchor="middle" fill="#8e857b" font-family="Arial" font-size="9" letter-spacing="3">43</text>
+          <g transform="translate(320 320)" opacity=".5"><path d="M0 -92 L8 -72 L2 0 L-2 0 L-8 -72 Z" fill="#dbd8d0"/><circle r="7" fill="#b8764f"/></g>
+        </svg>
+        <figcaption class="wire-caption"><span class="eyebrow">Dial section · 12×</span><span class="eyebrow copper">Working spring</span></figcaption>
+      </figure>
+    </section>
+
+    <section class="calibre" id="calibre" aria-labelledby="calibre-title">
+      <div class="section-cap reveal"><span class="eyebrow">III · The calibre</span><i class="line"></i><span class="eyebrow">T.43-1 · 33.8 mm</span></div>
+      <div class="calibre-head">
+        <h2 class="reveal" id="calibre-title">Built around<br>the pause.</h2>
+        <p class="lede reveal delay-1">Most movements begin with a barrel and find room for a complication. T.43-1 begins with two seconds hands that must part without argument and meet without shock.</p>
+      </div>
+      <div class="calibre-grid">
+        <div class="calibre-visual reveal">
+          <svg id="movement" viewBox="0 0 680 780" role="img" aria-label="Exploded diagram of Tavrik calibre T.43-1">
+            <defs>
+              <linearGradient id="germanSilver" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e1cf9e"/><stop offset=".25" stop-color="#8d7950"/><stop offset=".48" stop-color="#d6c08a"/><stop offset=".72" stop-color="#695b3d"/><stop offset="1" stop-color="#b8a16f"/></linearGradient>
+              <linearGradient id="steelMove" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eef0ee"/><stop offset=".3" stop-color="#737a81"/><stop offset=".54" stop-color="#d9dcd9"/><stop offset=".8" stop-color="#575e65"/><stop offset="1" stop-color="#c9cdca"/></linearGradient>
+              <radialGradient id="gearGold" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#f0cf83"/><stop offset=".55" stop-color="#a27634"/><stop offset="1" stop-color="#5e421c"/></radialGradient>
+              <filter id="moveShadow" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="12" stdDeviation="9" flood-color="#000" flood-opacity=".6"/></filter>
+            </defs>
+            <g opacity=".25" fill="none" stroke="#514b43"><ellipse cx="340" cy="390" rx="250" ry="250"/><line x1="340" y1="75" x2="340" y2="710" stroke-dasharray="2 8"/></g>
+
+            <g class="movement-layer" data-layer="5" id="layerPlate" filter="url(#moveShadow)">
+              <path d="M157 308 C174 196 267 139 372 154 C493 172 555 277 528 401 C512 474 456 549 378 590 C292 635 178 585 139 490 C117 437 129 365 157 308Z" fill="url(#germanSilver)" stroke="#efe0b8" stroke-width="2"/>
+              <circle cx="340" cy="390" r="224" fill="none" stroke="#675a3d" stroke-width="3"/>
+              <g fill="#3c3528" stroke="#dfca94"><circle cx="205" cy="310" r="7"/><circle cx="470" cy="300" r="7"/><circle cx="212" cy="500" r="7"/><circle cx="442" cy="518" r="7"/></g>
+              <path d="M181 282 Q340 176 507 278 M155 433 Q340 560 510 430" fill="none" stroke="#746545" opacity=".55"/>
+              <text x="340" y="572" text-anchor="middle" fill="#5f5136" font-family="Arial" font-size="9" letter-spacing="4">TAVRIK · TBILISI</text>
+            </g>
+
+            <g class="movement-layer" data-layer="4" id="layerBarrels" filter="url(#moveShadow)">
+              <g transform="translate(242 427)"><circle r="82" fill="#333438" stroke="url(#steelMove)" stroke-width="7"/><circle r="64" fill="#18191b" stroke="#a2a6a7"/><path d="M-55 -4 Q0 -43 55 -4 Q0 34 -55 -4Z" fill="url(#germanSilver)"/><circle r="12" fill="url(#steelMove)"/></g>
+              <g transform="translate(420 421)"><circle r="74" fill="#333438" stroke="url(#steelMove)" stroke-width="7"/><circle r="56" fill="#17181a" stroke="#a2a6a7"/><path d="M-48 2 Q0 -39 48 2 Q0 31 -48 2Z" fill="url(#germanSilver)"/><circle r="11" fill="url(#steelMove)"/></g>
+            </g>
+
+            <g class="movement-layer" data-layer="3" id="layerTrain" filter="url(#moveShadow)">
+              <g id="gearTrain"></g>
+            </g>
+
+            <g class="movement-layer" data-layer="2" id="layerBridge" filter="url(#moveShadow)">
+              <path d="M173 339 Q254 238 365 245 Q446 248 507 326 L465 357 Q401 309 336 316 Q264 321 220 383Z" fill="url(#germanSilver)" stroke="#efddb0" stroke-width="2"/>
+              <path d="M200 493 Q284 548 393 530 Q459 518 496 464 L451 432 Q408 471 342 475 Q276 480 230 443Z" fill="url(#germanSilver)" stroke="#efddb0" stroke-width="2"/>
+              <g fill="#2b271f" stroke="#f0dba9"><circle cx="214" cy="342" r="8"/><circle cx="471" cy="325" r="8"/><circle cx="235" cy="478" r="8"/><circle cx="455" cy="470" r="8"/></g>
+              <path d="M231 332 Q340 270 456 321 M249 472 Q351 517 438 464" fill="none" stroke="#6f6041" opacity=".7"/>
+            </g>
+
+            <g class="movement-layer" data-layer="1" id="layerComparator" filter="url(#moveShadow)">
+              <g transform="translate(340 347)"><circle r="95" fill="#17191b" stroke="url(#steelMove)" stroke-width="6"/><circle r="78" fill="none" stroke="#686f74" stroke-dasharray="3 6"/><path d="M0 -72 C28 -70 37 -39 19 -20 C42 4 25 40 -5 35 C-27 58 -61 35 -49 6 C-72 -15 -54 -50 -25 -46 C-18 -65 -8 -72 0 -72Z" fill="none" stroke="url(#copperGrad)" stroke-width="5"/><circle r="18" fill="url(#steelMove)"/><circle r="7" fill="#201a16"/></g>
+              <path d="M215 390 Q262 337 309 351" fill="none" stroke="url(#copperGrad)" stroke-width="7" stroke-linecap="round"/><circle cx="205" cy="399" r="18" fill="url(#steelMove)"/><path d="M433 310 Q481 342 476 391" fill="none" stroke="url(#steelMove)" stroke-width="8" stroke-linecap="round"/>
+            </g>
+
+            <g class="movement-layer" data-layer="0" id="layerBalance" filter="url(#moveShadow)">
+              <g transform="translate(430 266)"><circle r="92" fill="#0f1011" stroke="url(#steelMove)" stroke-width="9"/><circle r="72" fill="none" stroke="#be9254" stroke-width="4"/><circle r="52" fill="none" stroke="#c4c6c4" stroke-width="1.5" stroke-dasharray="2 4"/><g fill="#c79d5d"><circle cx="0" cy="-72" r="7"/><circle cx="72" cy="0" r="7"/><circle cx="0" cy="72" r="7"/><circle cx="-72" cy="0" r="7"/></g><path d="M0 0 C18 -3 25 -22 11 -34 C-10 -53 -40 -24 -25 2 C-11 25 21 28 35 5 C54 -26 28 -64 -7 -66" fill="none" stroke="#758aa4" stroke-width="2"/><circle r="12" fill="url(#steelMove)"/></g>
+              <path d="M257 258 Q330 185 449 186 L489 226 Q382 215 309 289Z" fill="url(#germanSilver)" stroke="#e8d7aa" stroke-width="2"/><circle cx="293" cy="259" r="8" fill="#2b271f" stroke="#f0dba9"/>
+            </g>
+          </svg>
+        </div>
+
+        <div class="calibre-copy">
+          <div class="calibre-summary reveal">
+            <span class="eyebrow">Hand-wound · column wheel</span>
+            <h3>Calibre<br>T.43-1</h3>
+            <p class="body-copy">Select a layer to isolate it. The movement is shown from the caseback, exploded along its central staff.</p>
+          </div>
+          <button class="layer-button is-active" type="button" data-target="0"><span class="n">01</span><span class="title">Balance & free-sprung bridge</span><span class="plus">+</span><span class="detail">13.8 mm balance, 21,600 vibrations per hour, four white-gold inertia weights. The overcoil is formed and pinned by hand.</span></button>
+          <button class="layer-button" type="button" data-target="1"><span class="n">02</span><span class="title">Comparator heart & column wheel</span><span class="plus">+</span><span class="detail">A six-column wheel coordinates stop, hold and reunion. A sprung heart cam chooses the shorter forward path for the copper hand’s return.</span></button>
+          <button class="layer-button" type="button" data-target="2"><span class="n">03</span><span class="title">Three-quarter bridge</span><span class="plus">+</span><span class="detail">Untreated German silver with hand-drawn edges, inward angles and a single broad rib copied from the 1883 comparator frame.</span></button>
+          <button class="layer-button" type="button" data-target="3"><span class="n">04</span><span class="title">Going train</span><span class="plus">+</span><span class="detail">Four wheels in gilded copper-beryllium. Teeth are individually polished after cutting; pinions are black-polished steel.</span></button>
+          <button class="layer-button" type="button" data-target="4"><span class="n">05</span><span class="title">Twin barrels</span><span class="plus">+</span><span class="detail">Two mainsprings in series deliver 78 hours. The final two hours are blocked from the escapement when comparator return can no longer be guaranteed.</span></button>
+          <button class="layer-button" type="button" data-target="5"><span class="n">06</span><span class="title">Main plate</span><span class="plus">+</span><span class="detail">33.8 mm, maillechort, frosted by hand. Thirty-six jewel sinks are countersunk and polished individually; no surface is plated.</span></button>
+        </div>
+      </div>
+      <div class="calibre-numbers reveal" aria-label="Movement specifications">
+        <div><strong>312</strong><span class="eyebrow">Components</span></div>
+        <div><strong>36</strong><span class="eyebrow">Jewels</span></div>
+        <div><strong>3 Hz</strong><span class="eyebrow">Frequency</span></div>
+        <div><strong>78 h</strong><span class="eyebrow">Reserve</span></div>
+        <div><strong>0.2 s</strong><span class="eyebrow">Comparator resolution</span></div>
+      </div>
+    </section>
+
+    <section class="craft" id="craft" aria-labelledby="craft-title">
+      <div class="section-cap reveal"><span class="eyebrow">IV · The atelier</span><i class="line"></i><span class="eyebrow">Five people · Tbilisi</span></div>
+      <div class="craft-head">
+        <h2 class="reveal" id="craft-title">No part<br>pretends.</h2>
+        <p class="lede reveal delay-1">Tantalum is heavy. Enamel is uncertain. A comparator is difficult to adjust. Each inconvenience remains because removing it would remove the watch.</p>
+      </div>
+      <div class="craft-list">
+        <article class="craft-item reveal">
+          <span class="craft-num">01</span><h3>Tantalum, finished by refusal.</h3>
+          <div class="craft-body"><p class="body-copy">The case begins as a 410-gram billet and ends at 67 grams. Tantalum resists the cutter, clogs abrasives and will not take a hurried polish. Its flanks are satin-drawn in one direction; the bezel’s narrow lip is black-polished for eleven hours until it reflects no grain at all.</p><i class="material-disc tantalum" aria-hidden="true"></i></div>
+        </article>
+        <article class="craft-item reveal">
+          <span class="craft-num">02</span><h3>Three firings. One live line.</h3>
+          <div class="craft-body"><p class="body-copy">The silver dial is engraved before enamel enters it. Three transparent charcoal layers are fired at 810 °C, lapped flat, then opened at second 43 for the working filament. Roughly one dial in four cracks during the final drilling. It is discarded without ceremony.</p><i class="material-disc enamel" aria-hidden="true"></i></div>
+        </article>
+        <article class="craft-item reveal">
+          <span class="craft-num">03</span><h3>Hands that disagree cleanly.</h3>
+          <div class="craft-body"><p class="body-copy">The running hand is rhodiumed steel. The witness is copper-beryllium, flame-aged to the colour of old telegraph wire. They are poised to within 0.04 milligrams so stopping one never pulls the other off rate.</p><i class="material-disc steel" aria-hidden="true"></i></div>
+        </article>
+        <article class="craft-item reveal">
+          <span class="craft-num">04</span><h3>Forty-three days on the line.</h3>
+          <div class="craft-body"><p class="body-copy">Every finished watch spends forty-three days beside the atelier regulator. The comparator is stopped and returned 600 times. Daily rate is entered by hand in six positions and three temperatures. We deliver the watch only if its mean remains within 0.8 seconds a day.</p><i class="material-disc rate" aria-hidden="true"></i></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="custody" aria-labelledby="custody-title">
+      <div class="section-cap reveal"><span class="eyebrow">V · The covenant</span><i class="line"></i><span class="eyebrow">After the handover</span></div>
+      <div class="custody-intro">
+        <h2 class="reveal" id="custody-title">The watch leaves.<br>Its record does not.</h2>
+        <p class="lede reveal delay-1">An independent maker should not ask for belief where it can offer a promise in writing. Every Relay No. 43 has two records: one travels with the watch, one remains at the rate bench in Tbilisi.</p>
+      </div>
+      <div class="custody-record reveal">
+        <div class="serial-panel">
+          <span class="eyebrow">Rate ledger · 2026</span>
+          <div class="serial">R43–07<span>watch seven of eighteen</span></div>
+          <div>
+            <div class="serial-rule"></div>
+            <p class="micro" style="margin-top:18px;line-height:1.8">Calibre T.43-1 · case TA-2607<br>Assembled by S. Meskhi · regulated by E. Tavrik</p>
+          </div>
+        </div>
+        <div class="covenants">
+          <article class="covenant"><span class="n">01</span><h3>The original rate book</h3><p>Forty-three handwritten daily readings, the final timing certificate and a signed movement drawing. The atelier keeps a carbon duplicate, never a scan.</p></article>
+          <article class="covenant"><span class="n">02</span><h3>Service belongs to the watch</h3><p>Its first complete service in the fifth year is included and transferable. Comparator hearts, column wheels and dial filaments are held against every serial for thirty years.</p></article>
+          <article class="covenant"><span class="n">03</span><h3>Handover, not fulfilment</h3><p>In India, a Tavrik watchmaker delivers the piece, sizes both straps and records the comparator with its owner. No distributor or courier stands in for that hour.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="viewing" id="viewing" aria-labelledby="viewing-title">
+      <div class="view-copy">
+        <span class="eyebrow reveal">VI · Private viewing</span>
+        <h2 class="reveal" id="viewing-title">See whether<br>it holds.</h2>
+        <p class="body-copy reveal">We travel with one complete watch and one uncased calibre. There is no deposit and no purchase made at the table. The viewing is private, unhurried and led by the watchmaker who travelled with the movement.</p>
+        <div class="appointments reveal">
+          <div class="appointment"><span>Mumbai</span><span>12–15 November 2026 · by appointment</span></div>
+          <div class="appointment"><span>New Delhi</span><span>18–20 November 2026 · by appointment</span></div>
+          <div class="appointment"><span>Tbilisi</span><span>21 Atoneli Street · throughout the year</span></div>
+        </div>
+      </div>
+
+      <div class="reveal delay-1">
+        <form class="form" id="viewForm" novalidate>
+          <div class="field"><input id="name" name="name" type="text" autocomplete="name" placeholder=" " required><label for="name">Name</label></div>
+          <div class="field"><input id="email" name="email" type="email" autocomplete="email" placeholder=" " required><label for="email">Email</label></div>
+          <div class="field"><input id="city" name="city" type="text" autocomplete="address-level2" placeholder=" "><label for="city">City</label></div>
+          <div class="field"><select id="location" name="location" required><option value=""></option><option>Mumbai · November 2026</option><option>New Delhi · November 2026</option><option>Tbilisi · atelier</option><option>Future travelling viewing</option></select><label for="location">Preferred viewing</label><span class="chev">↓</span></div>
+          <div class="field"><textarea id="note" name="note" placeholder=" "></textarea><label for="note">A note, if you wish</label></div>
+          <button class="submit" type="submit">Request a private viewing</button>
+          <p class="form-note">Your details remain with the five people in the atelier. We reply personally within four working days.</p>
+        </form>
+        <div class="ack" id="ack" role="status">
+          <h3 id="ackTitle">Your time is noted.</h3>
+          <p class="body-copy">A watchmaker will write within four working days. If no place remains in the requested city, we will say so plainly and offer the next journey.</p>
+          <p class="micro" style="margin-top:24px">TAVRIK · 21 Atoneli Street · Tbilisi</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-top"><div class="footer-mark">TAVRIK</div><p class="micro" style="line-height:2">One calibre. One reference.<br>Eighteen watches a year.</p></div>
+    <div class="footer-bottom eyebrow"><span>© 2026 Tavrik Instruments LLC · Tbilisi, Georgia</span><span>Calibre T.43-1 · Relay No. 43</span><span>Time travels</span></div>
+  </footer>
+
+  <script>
+    (() => {
+      'use strict';
+      const $ = (s, root = document) => root.querySelector(s);
+      const $$ = (s, root = document) => [...root.querySelectorAll(s)];
+      const NS = 'http://www.w3.org/2000/svg';
+      const svgEl = (tag, attrs = {}) => {
+        const node = document.createElementNS(NS, tag);
+        Object.entries(attrs).forEach(([key, value]) => node.setAttribute(key, value));
+        return node;
+      };
+      const polar = (cx, cy, radius, degrees) => {
+        const angle = (degrees - 90) * Math.PI / 180;
+        return [cx + radius * Math.cos(angle), cy + radius * Math.sin(angle)];
+      };
+
+      /* Build the dial at native SVG resolution. */
+      const minuteTrack = $('#minuteTrack');
+      const indices = $('#hourIndices');
+      for (let i = 0; i < 60; i++) {
+        const major = i % 5 === 0;
+        const [x1, y1] = polar(350, 430, major ? 205 : 211, i * 6);
+        const [x2, y2] = polar(350, 430, 218, i * 6);
+        minuteTrack.append(svgEl('line', {
+          x1, y1, x2, y2,
+          stroke: i === 43 ? '#c98458' : major ? '#b7b3ab' : '#65615b',
+          'stroke-width': i === 43 ? 2.1 : major ? 1.7 : .8,
+          opacity: i === 43 ? 1 : major ? .8 : .58
+        }));
+      }
+      for (let i = 0; i < 12; i++) {
+        const angle = i * 30;
+        const [x, y] = polar(350, 430, 177, angle);
+        const g = svgEl('g', { transform: `translate(${x} ${y}) rotate(${angle})` });
+        const width = i === 0 ? 9 : 5.6;
+        g.append(svgEl('rect', { x: -width / 2, y: -19, width, height: i === 0 ? 38 : 31, rx: 1.5, fill: 'url(#tan)', stroke: '#f3f0e8', 'stroke-width': .35 }));
+        if (i === 0) g.append(svgEl('rect', { x: 6, y: -19, width: 3.2, height: 38, rx: 1, fill: '#8d9195' }));
+        indices.append(g);
+      }
+
+      const texture = $('#dialTexture');
+      for (let ring = 0; ring < 34; ring++) {
+        const r = 43 + ring * 5.35;
+        const path = svgEl('circle', { cx: 350, cy: 430, r, fill: 'none', stroke: ring % 3 === 0 ? '#8c7b6b' : '#5c554e', 'stroke-width': ring % 4 === 0 ? .65 : .35, opacity: .18 + (ring % 5) * .018 });
+        texture.append(path);
+      }
+      for (let i = 0; i < 7; i++) {
+        const path = svgEl('path', {
+          d: `M ${118 + i * 5} ${388 + i * 8} C 205 ${350 - i * 3}, 274 ${478 + i * 4}, 353 ${421 - i * 2} S 496 ${360 + i * 8}, ${579 - i * 4} ${438 + i * 3}`,
+          fill: 'none', stroke: i === 3 ? '#a96543' : '#7e746b', 'stroke-width': i === 3 ? 1 : .45, opacity: i === 3 ? .4 : .18
+        });
+        texture.append(path);
+      }
+
+      const wireIndex = $('#wireIndex');
+      const wireAngle = 43 * 6;
+      const [wx1, wy1] = polar(350, 430, 196, wireAngle);
+      const [wx2, wy2] = polar(350, 430, 224, wireAngle);
+      const wireGroup = svgEl('g');
+      wireGroup.append(svgEl('circle', { cx: wx1, cy: wy1, r: 4.5, fill: '#b69b68', stroke: '#f0d59d', 'stroke-width': .6 }));
+      wireGroup.append(svgEl('circle', { cx: wx2, cy: wy2, r: 4.5, fill: '#b69b68', stroke: '#f0d59d', 'stroke-width': .6 }));
+      wireGroup.append(svgEl('path', { d: `M ${wx1} ${wy1} Q ${(wx1 + wx2) / 2 + 5} ${(wy1 + wy2) / 2 - 4} ${wx2} ${wy2}`, fill: 'none', stroke: '#d18a5b', 'stroke-width': 2.2, 'stroke-linecap': 'round' }));
+      wireIndex.append(wireGroup);
+
+      /* Hands: local time, with an independently arrested witness second. */
+      const hourHand = $('#hourHand');
+      const minuteHand = $('#minuteHand');
+      const runningHand = $('#runningSeconds');
+      const witnessHand = $('#witnessSeconds');
+      const compareButton = $('#compareButton');
+      const compareStatus = $('#compareStatus');
+      const wireFigure = $('.wire-figure');
+      let witnessHeld = false;
+      let witnessAngle = 0;
+      let lastRunningAngle = 0;
+      const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      const tick = () => {
+        const now = new Date();
+        const ms = reduced ? 0 : now.getMilliseconds();
+        const sec = now.getSeconds() + ms / 1000;
+        const min = now.getMinutes() + sec / 60;
+        const hour = (now.getHours() % 12) + min / 60;
+        lastRunningAngle = sec * 6;
+        hourHand.style.transform = `rotate(${hour * 30}deg)`;
+        minuteHand.style.transform = `rotate(${min * 6}deg)`;
+        runningHand.style.transform = `rotate(${lastRunningAngle}deg)`;
+        if (!witnessHeld) {
+          witnessAngle = lastRunningAngle;
+          witnessHand.style.transform = `rotate(${witnessAngle}deg)`;
+        }
+        requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+
+      compareButton.addEventListener('click', () => {
+        witnessHeld = !witnessHeld;
+        compareButton.setAttribute('aria-pressed', String(witnessHeld));
+        if (witnessHeld) {
+          compareButton.textContent = 'Return the witness hand';
+          compareStatus.textContent = 'The copper hand is holding the received signal';
+          wireFigure.classList.add('is-flexed');
+        } else {
+          const delta = ((lastRunningAngle - witnessAngle + 360) % 360) / 6;
+          witnessHand.style.transition = 'transform .75s cubic-bezier(.16,1,.3,1)';
+          witnessHand.style.transform = `rotate(${lastRunningAngle + 360}deg)`;
+          compareButton.textContent = 'Hold the witness hand';
+          compareStatus.textContent = `${delta.toFixed(1)} seconds compared · hands reunited`;
+          wireFigure.classList.remove('is-flexed');
+          setTimeout(() => {
+            witnessHand.style.transition = '';
+            witnessAngle = lastRunningAngle;
+            witnessHand.style.transform = `rotate(${witnessAngle}deg)`;
+          }, 780);
+        }
+      });
+
+      /* Subtle physical tilt. */
+      const watchStage = $('#watchStage');
+      if (!reduced && matchMedia('(pointer:fine)').matches) {
+        watchStage.addEventListener('pointermove', event => {
+          const rect = watchStage.getBoundingClientRect();
+          const x = (event.clientX - rect.left) / rect.width - .5;
+          const y = (event.clientY - rect.top) / rect.height - .5;
+          watchStage.classList.add('is-moving');
+          watchStage.style.setProperty('--ry', `${x * 8}deg`);
+          watchStage.style.setProperty('--rx', `${y * -6}deg`);
+        });
+        watchStage.addEventListener('pointerleave', () => {
+          watchStage.classList.remove('is-moving');
+          watchStage.style.setProperty('--ry', '0deg');
+          watchStage.style.setProperty('--rx', '0deg');
+        });
+      }
+
+      /* Movement gears. */
+      const gearTrain = $('#gearTrain');
+      const makeGear = (cx, cy, r, teeth, phase = 0) => {
+        const g = svgEl('g', { transform: `translate(${cx} ${cy}) rotate(${phase})` });
+        for (let i = 0; i < teeth; i++) {
+          const angle = i * 360 / teeth;
+          g.append(svgEl('rect', { x: -2, y: -r - 6, width: 4, height: 10, rx: .7, fill: '#a77c38', transform: `rotate(${angle})` }));
+        }
+        g.append(svgEl('circle', { r, fill: 'url(#gearGold)', stroke: '#e3c374', 'stroke-width': 1.4 }));
+        g.append(svgEl('circle', { r: r * .7, fill: '#131416', stroke: '#7e6539' }));
+        for (let i = 0; i < 6; i++) g.append(svgEl('path', { d: `M 0 0 L ${r * .66} 0`, stroke: '#ba944f', 'stroke-width': 5, transform: `rotate(${i * 60})` }));
+        g.append(svgEl('circle', { r: 10, fill: 'url(#steelMove)' }));
+        return g;
+      };
+      gearTrain.append(makeGear(223, 368, 55, 38, 2));
+      gearTrain.append(makeGear(333, 432, 46, 32, 8));
+      gearTrain.append(makeGear(427, 372, 39, 28, 3));
+      gearTrain.append(makeGear(472, 463, 27, 22, 7));
+
+      const makeCasebackGear = (cx, cy, r, teeth, phase = 0) => {
+        const g = svgEl('g', { transform: `translate(${cx} ${cy}) rotate(${phase})` });
+        for (let i = 0; i < teeth; i++) {
+          g.append(svgEl('rect', { x: -1.7, y: -r - 5, width: 3.4, height: 8, rx: .6, fill: '#a77c38', transform: `rotate(${i * 360 / teeth})` }));
+        }
+        g.append(svgEl('circle', { r, fill: 'url(#backGear)', stroke: '#e3c374', 'stroke-width': 1.2 }));
+        g.append(svgEl('circle', { r: r * .68, fill: '#131416', stroke: '#7e6539' }));
+        for (let i = 0; i < 5; i++) g.append(svgEl('path', { d: `M 0 0 L ${r * .64} 0`, stroke: '#ba944f', 'stroke-width': 4, transform: `rotate(${i * 72})` }));
+        g.append(svgEl('circle', { r: 8, fill: 'url(#backSteel)' }));
+        return g;
+      };
+      const casebackTrain = $('#casebackTrain');
+      casebackTrain.append(makeCasebackGear(245, 421, 40, 30, 4));
+      casebackTrain.append(makeCasebackGear(290, 477, 29, 24, 8));
+      casebackTrain.append(makeCasebackGear(397, 303, 26, 22, 2));
+
+      /* Dial / calibre-side reveal. */
+      const watchTurn = $('#watchTurn');
+      let casebackShown = false;
+      watchTurn.addEventListener('click', () => {
+        casebackShown = !casebackShown;
+        watchStage.classList.toggle('is-back', casebackShown);
+        watchTurn.setAttribute('aria-pressed', String(casebackShown));
+        watchTurn.textContent = casebackShown ? 'Return to the dial' : 'View calibre side';
+      });
+
+      /* Exploded calibre layer controls. */
+      const layerButtons = $$('.layer-button');
+      const movementLayers = $$('.movement-layer');
+      const setLayer = target => {
+        layerButtons.forEach(button => button.classList.toggle('is-active', Number(button.dataset.target) === target));
+        movementLayers.forEach(layer => {
+          const index = Number(layer.dataset.layer);
+          const offset = (index - target) * 27;
+          layer.style.transform = `translateY(${offset}px) scale(${1 - Math.abs(offset) * .00035})`;
+          layer.classList.toggle('is-muted', index !== target);
+        });
+      };
+      layerButtons.forEach(button => button.addEventListener('click', () => setLayer(Number(button.dataset.target))));
+      setLayer(0);
+
+      /* Scroll reveals, nav state and archival rail. */
+      const revealObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('is-visible'); });
+      }, { threshold: .12, rootMargin: '0px 0px -5% 0px' });
+      $$('.reveal').forEach(item => revealObserver.observe(item));
+
+      const moments = $$('.moment');
+      const momentObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('is-current'); else entry.target.classList.remove('is-current'); });
+      }, { threshold: .45 });
+      moments.forEach(moment => momentObserver.observe(moment));
+
+      const nav = $('#nav');
+      const pageProgress = $('#pageProgress');
+      const timeline = $('#timeline');
+      const timelineFill = $('#timelineFill');
+      const navLinks = $$('.nav-link');
+      const sections = navLinks.map(link => $(link.getAttribute('href'))).filter(Boolean);
+      let scrollQueued = false;
+      const onScroll = () => {
+        if (scrollQueued) return;
+        scrollQueued = true;
+        requestAnimationFrame(() => {
+          const y = scrollY;
+          const max = document.documentElement.scrollHeight - innerHeight;
+          pageProgress.style.width = `${max > 0 ? y / max * 100 : 0}%`;
+          nav.classList.toggle('is-scrolled', y > 40);
+          const tr = timeline.getBoundingClientRect();
+          const timelineProgress = Math.max(0, Math.min(1, (innerHeight * .5 - tr.top) / Math.max(1, tr.height - innerHeight * .3)));
+          timelineFill.style.height = `${timelineProgress * 100}%`;
+          let active = '';
+          sections.forEach(section => { if (section.getBoundingClientRect().top < innerHeight * .42) active = `#${section.id}`; });
+          navLinks.forEach(link => link.classList.toggle('is-active', link.getAttribute('href') === active));
+          scrollQueued = false;
+        });
+      };
+      addEventListener('scroll', onScroll, { passive: true });
+      addEventListener('resize', onScroll, { passive: true });
+      onScroll();
+
+      /* Private viewing acknowledgement; intentionally local-only. */
+      const form = $('#viewForm');
+      const ack = $('#ack');
+      form.addEventListener('submit', event => {
+        event.preventDefault();
+        if (!form.checkValidity()) {
+          form.reportValidity();
+          return;
+        }
+        const name = $('#name').value.trim().split(' ')[0];
+        $('#ackTitle').textContent = name ? `${name}, your time is noted.` : 'Your time is noted.';
+        form.hidden = true;
+        ack.classList.add('is-shown');
+      });
+    })();
+  </script>
+</body>
+</html>
