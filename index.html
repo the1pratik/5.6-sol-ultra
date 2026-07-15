@@ -133,21 +133,29 @@
       justify-self:center;
       perspective:1600px;
       touch-action:pan-y;
+      cursor:grab;
+      user-select:none;
+      -webkit-user-select:none;
+      outline:none;
     }
+    .watch-stage:active{cursor:grabbing}
+    .watch-stage:focus-visible::after{content:"";position:absolute;inset:8% 11%;border:1px solid rgba(211,154,107,.58);border-radius:48%;pointer-events:none}
     .watch-stage::before{content:"";position:absolute;left:50%;top:52%;width:74%;height:70%;border-radius:50%;background:rgba(0,0,0,.72);filter:blur(55px);transform:translate(-45%,-42%) rotate(-10deg);z-index:-1}
-    .watch-stage svg{width:100%;filter:drop-shadow(24px 46px 50px rgba(0,0,0,.72));transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .85s var(--ease);will-change:transform}
+    .watch-stage>#heroWatch{width:100%;filter:drop-shadow(24px 46px 50px rgba(0,0,0,.72));transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .85s var(--ease);will-change:transform}
     .watch-stage.is-moving svg{transition:none}
-    .watch-face{transform-box:view-box;transform-origin:350px 430px;transition:transform 1s var(--ease),opacity .5s ease}
-    .watch-face-front{opacity:1;transform:rotateY(0deg)}
-    .watch-face-back{opacity:0;transform:rotateY(-88deg);pointer-events:none}
-    .watch-stage.is-back .watch-face-front{opacity:0;transform:rotateY(88deg);pointer-events:none}
-    .watch-stage.is-back .watch-face-back{opacity:1;transform:rotateY(0deg)}
+    .watch-face{transform-box:view-box;transform-origin:350px 430px;transition:transform .08s linear,opacity .12s linear;will-change:transform,opacity}
+    .watch-face-front{opacity:1;transform:scaleX(1)}
+    .watch-face-back{opacity:0;transform:scaleX(.04);pointer-events:none}
+    .watch-edge-view{position:absolute;z-index:3;left:50%;top:50%;width:23%;height:69%;transform:translate(-50%,-50%);opacity:0;pointer-events:none;filter:drop-shadow(14px 30px 28px rgba(0,0,0,.72));will-change:opacity,transform}
+    .watch-edge-view .edge-shine{transform:translateX(var(--edge-shift,0px));transition:transform .1s linear}
+    .case-sweep{mix-blend-mode:screen;opacity:var(--sheen,.36);transform:translateX(var(--sheen-x,0px));transition:transform .1s linear,opacity .1s linear}
     .watch-caption{position:absolute;right:-2%;bottom:10%;display:flex;flex-direction:column;align-items:flex-end;gap:5px;pointer-events:none}
     .watch-caption::before{content:"";position:absolute;right:0;bottom:calc(100% + 14px);width:1px;height:72px;background:linear-gradient(transparent,var(--copper))}
-    .watch-turn{position:absolute;left:50%;bottom:4.5%;transform:translateX(-50%);z-index:5;border:0;background:rgba(8,8,8,.66);backdrop-filter:blur(10px);padding:11px 15px;color:var(--paper-soft);cursor:pointer;font:500 8px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;white-space:nowrap;transition:color .35s ease,background .35s ease}
+    .watch-turn{position:absolute;left:50%;bottom:4.5%;transform:translateX(-50%);z-index:5;border:0;background:rgba(8,8,8,.72);backdrop-filter:blur(10px);padding:11px 15px;color:var(--paper-soft);cursor:pointer;font:500 8px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;white-space:nowrap;transition:color .35s ease,background .35s ease}
     .watch-turn::before,.watch-turn::after{content:"";position:absolute;top:50%;width:27px;height:1px;background:var(--copper);opacity:.7}
     .watch-turn::before{right:calc(100% + 8px)}.watch-turn::after{left:calc(100% + 8px)}
     .watch-turn:hover,.watch-turn:focus-visible{color:var(--paper);background:rgba(20,17,14,.9)}
+    .turn-readout{position:absolute;left:50%;bottom:.7%;z-index:5;transform:translateX(-50%);color:#6f685f;font:500 7px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;white-space:nowrap;pointer-events:none}
     .hero-spec{align-self:center;padding-top:6vh}
     .hero-spec h2{font-size:clamp(34px,4vw,62px);margin:20px 0 26px;max-width:8ch}
     .hero-spec .body-copy{max-width:31ch}
@@ -173,29 +181,80 @@
     .thesis blockquote em{font-weight:400;color:var(--copper-bright)}
     .thesis cite{display:block;margin-top:38px;font-style:normal}
 
-    /* Story */
-    .story{padding:clamp(110px,17vw,240px) var(--gutter)}
+    /* Story cinema */
     .section-cap{display:grid;grid-template-columns:auto 1fr auto;gap:24px;align-items:center;margin-bottom:clamp(70px,10vw,140px)}
     .section-cap .line{height:1px;background:var(--line)}
-    .story-head{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(60px,10vw,180px);align-items:end;margin-bottom:clamp(110px,16vw,220px)}
+    .story-intro{min-height:92svh;padding:clamp(120px,17vw,230px) var(--gutter);display:grid;align-content:center;background:#090909;border-top:1px solid var(--line)}
+    .story-intro .section-cap{margin-bottom:clamp(64px,8vw,110px)}
+    .story-head{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(60px,10vw,180px);align-items:end}
     .story-head h2{max-width:7ch}
     .story-head .lede{max-width:29ch;margin-left:auto}
-    .timeline{position:relative;max-width:1220px;margin:0 auto}
-    .timeline-rail{position:absolute;left:36%;top:0;bottom:0;width:1px;background:var(--line)}
-    .timeline-fill{position:absolute;left:36%;top:0;width:1px;height:0;background:linear-gradient(var(--copper),rgba(184,118,79,.08));box-shadow:0 0 12px rgba(184,118,79,.22)}
-    .moment{position:relative;display:grid;grid-template-columns:36% 64%;min-height:62vh;padding-bottom:12vh}
-    .moment:last-child{min-height:32vh;padding-bottom:0}
-    .moment-year{position:sticky;top:28vh;align-self:start;padding-right:clamp(28px,6vw,90px);text-align:right}
-    .moment-year .year{display:block;font-size:clamp(58px,8vw,126px);line-height:.8;letter-spacing:-.055em;color:#dfd7ca}
-    .moment-year .index{display:block;margin-top:24px;color:var(--copper)}
-    .moment-dot{position:absolute;left:36%;top:13px;width:11px;height:11px;border-radius:50%;background:var(--black);border:1px solid var(--copper);transform:translateX(-50%);transition:background .5s ease,box-shadow .5s ease;z-index:2}
-    .moment.is-current .moment-dot{background:var(--copper);box-shadow:0 0 0 7px rgba(184,118,79,.08),0 0 22px rgba(184,118,79,.42)}
-    .moment-copy{padding-left:clamp(34px,7vw,110px);max-width:700px}
-    .moment-place{color:var(--copper);margin-bottom:24px}
-    .moment-copy h3{margin-bottom:28px;max-width:13ch}
-    .moment-copy .body-copy{margin-bottom:20px}
-    .archive-note{margin-top:34px;padding:22px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:grid;grid-template-columns:130px 1fr;gap:24px;font:500 9px/1.7 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ash)}
-    .archive-note strong{color:var(--paper-soft);font-weight:500}
+    .cinema{position:relative;background:#080808}
+    .cinema-chapter{
+      --chapter-bg:#080808;
+      --chapter-ink:#e8e0d4;
+      --chapter-muted:#8a8278;
+      --chapter-line:rgba(232,224,212,.16);
+      --chapter-accent:#c98256;
+      --next-bg:#e9e2d6;
+      position:relative;
+      height:var(--chapter-height,600svh);
+      background:var(--chapter-bg);
+      color:var(--chapter-ink);
+      isolation:isolate;
+    }
+    .cinema-chapter.act-ledger{--chapter-bg:#e9e2d6;--chapter-ink:#151311;--chapter-muted:#696158;--chapter-line:rgba(21,19,17,.18);--chapter-accent:#824429;--next-bg:#090909}
+    .cinema-chapter.act-shutdown{--chapter-bg:#090909;--chapter-ink:#eee9df;--chapter-muted:#8b857d;--chapter-line:rgba(238,233,223,.14);--chapter-accent:#b34f3d;--next-bg:#e4ddd1}
+    .cinema-chapter.act-discovery{--chapter-bg:#e4ddd1;--chapter-ink:#161411;--chapter-muted:#696158;--chapter-line:rgba(22,20,17,.17);--chapter-accent:#8a4a2e;--next-bg:#0b0b0b}
+    .cinema-sticky{
+      position:sticky;
+      top:0;
+      height:100svh;
+      overflow:hidden;
+      display:grid;
+      grid-template-columns:minmax(0,1.18fr) minmax(340px,.82fr);
+      gap:clamp(32px,6vw,110px);
+      align-items:center;
+      padding:clamp(86px,9vh,120px) var(--gutter) clamp(40px,6vh,78px);
+      background:var(--chapter-bg);
+    }
+    .cinema-sticky::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 25% 48%,color-mix(in srgb,var(--chapter-accent) 9%,transparent),transparent 42%);opacity:.8}
+    .cinema-sticky::after{content:"";position:absolute;inset:0;background:var(--next-bg);opacity:var(--cut,0);pointer-events:none;z-index:8}
+    .chapter-visual{position:relative;z-index:1;width:100%;height:min(72vh,740px);display:grid;place-items:center}
+    .chapter-visual::before{content:"";position:absolute;inset:5%;border:1px solid var(--chapter-line);pointer-events:none}
+    .chapter-art{width:100%;height:100%;overflow:visible;color:var(--chapter-ink)}
+    .chapter-art text{font-family:var(--sans);fill:var(--chapter-muted);letter-spacing:.22em;text-transform:uppercase}
+    .chapter-art .fine{stroke:var(--chapter-line);fill:none}
+    .chapter-art .ink{stroke:var(--chapter-ink);fill:none}
+    .chapter-art .accent{stroke:var(--chapter-accent);fill:none}
+    .visual-caption{position:absolute;left:7%;right:7%;bottom:7%;display:flex;justify-content:space-between;gap:18px;color:var(--chapter-muted)}
+    .visual-caption span:last-child{color:var(--chapter-accent)}
+    .chapter-copy{position:relative;z-index:2;align-self:stretch;display:flex;flex-direction:column;justify-content:center;min-width:0}
+    .act-meta{display:flex;align-items:center;justify-content:space-between;gap:18px;padding-bottom:22px;border-bottom:1px solid var(--chapter-line);color:var(--chapter-muted);overflow-wrap:anywhere}
+    .act-meta .act-index{color:var(--chapter-accent)}
+    .act-year{font-size:clamp(84px,11vw,190px);line-height:.72;letter-spacing:-.07em;margin:clamp(44px,7vh,82px) 0 clamp(36px,5vh,62px);color:var(--chapter-ink)}
+    .act-ledger .act-year{font-size:clamp(76px,9vw,152px);font-style:italic}
+    .act-shutdown .act-year{font-family:var(--sans);font-weight:700;letter-spacing:-.09em;font-size:clamp(76px,10vw,164px)}
+    .act-discovery .act-year{font-size:clamp(74px,8.5vw,142px);letter-spacing:-.045em}
+    .beats{position:relative;min-height:240px}
+    .beat{position:absolute;left:0;top:0;width:min(100%,32ch);margin:0;font-size:clamp(24px,2.35vw,42px);line-height:1.25;letter-spacing:-.018em;color:var(--chapter-ink);opacity:0;transform:translateY(24px);will-change:opacity,transform;pointer-events:none}
+    .act-ledger .beat{font-size:clamp(22px,2vw,34px);line-height:1.42}
+    .act-shutdown .beat{font-family:var(--sans);font-size:clamp(20px,2vw,34px);font-weight:500;line-height:1.3;letter-spacing:-.025em;text-transform:none}
+    .beat strong{display:block;margin-bottom:14px;color:var(--chapter-accent);font:600 9px/1.4 var(--sans);letter-spacing:.24em;text-transform:uppercase}
+    .beat-meter{margin-top:auto;padding-top:26px;display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;color:var(--chapter-muted)}
+    .beat-meter i{height:1px;background:var(--chapter-line);position:relative;overflow:hidden}
+    .beat-meter i::after{content:"";position:absolute;inset:0;background:var(--chapter-accent);transform-origin:left;transform:scaleX(var(--chapter-progress,0))}
+    .beat-meter .now{color:var(--chapter-accent)}
+    .route-draw,.ledger-writing,.cabinet-pulse,.drawing-line{stroke-dasharray:1000;stroke-dashoffset:1000}
+    .signal-dot,.station-label,.ledger-entry,.inventory-plate,.rate-card,.cabinet-note,.discovery-stack,.prototype-mark,.watch-outline{opacity:0}
+    .reg-second,.reg-minute,.compare-pale,.compare-copper,.ledger-pen,.cabinet-door-left,.cabinet-door-right,.discovery-drawer{transform-box:fill-box;transform-origin:center}
+    .regulator-glow{opacity:0;filter:drop-shadow(0 0 18px var(--chapter-accent))}
+    .tap-ring{opacity:0;transform-box:fill-box;transform-origin:center}
+    .rain-lines{opacity:0}
+    .cabinet-door-left{transform-origin:right center}.cabinet-door-right{transform-origin:left center}
+    .archive-card{filter:drop-shadow(0 18px 18px rgba(0,0,0,.22))}
+    .act-ledger .chapter-visual::before,.act-discovery .chapter-visual::before{box-shadow:inset 0 0 80px rgba(53,43,32,.05)}
+    .chapter-object{will-change:transform,opacity,stroke-dashoffset}
 
     /* Product */
     .timepiece{position:relative;padding:clamp(110px,16vw,230px) var(--gutter);background:#0b0b0b;border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden}
@@ -269,6 +328,29 @@
     .material-disc.rate::before{content:"±0.8";position:absolute;inset:0;display:grid;place-items:center;color:var(--paper);font-size:32px}
     .material-disc.rate::after{content:"SECONDS / DAY";position:absolute;left:0;right:0;bottom:27px;text-align:center;color:var(--ash);font:500 7px/1 var(--sans);letter-spacing:.22em}
 
+    /* Owner archive */
+    .owners{padding:clamp(120px,18vw,260px) var(--gutter);background:#e5ded2;color:#171411;border-top:1px solid rgba(23,20,17,.18);border-bottom:1px solid rgba(23,20,17,.18)}
+    .owners .section-cap .line{background:rgba(23,20,17,.18)}
+    .owners .eyebrow{color:#6c635a}
+    .owners-head{display:grid;grid-template-columns:.92fr 1.08fr;gap:clamp(60px,10vw,170px);align-items:end;margin-bottom:clamp(90px,12vw,170px)}
+    .owners-head h2{max-width:7ch}
+    .owners-head .lede{max-width:30ch;margin-left:auto;color:#4f4841}
+    .owner-grid{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid rgba(23,20,17,.2);border-left:1px solid rgba(23,20,17,.2)}
+    .owner-card{display:grid;grid-template-columns:minmax(150px,.8fr) minmax(220px,1.2fr);min-height:480px;border-right:1px solid rgba(23,20,17,.2);border-bottom:1px solid rgba(23,20,17,.2);background:rgba(255,255,255,.08)}
+    .owner-card:nth-child(3),.owner-card:nth-child(4){grid-template-columns:minmax(220px,1.2fr) minmax(150px,.8fr)}
+    .owner-card:nth-child(3) .owner-image,.owner-card:nth-child(4) .owner-image{order:2}
+    .owner-image{position:relative;overflow:hidden;min-height:420px;background:#171513;isolation:isolate}
+    .owner-image::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 58%,rgba(8,7,6,.5)),repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 4px);mix-blend-mode:soft-light;pointer-events:none}
+    .owner-portrait{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;filter:saturate(.58) contrast(1.05)}
+    .owner-image figcaption{position:absolute;left:20px;right:20px;bottom:18px;z-index:2;display:flex;justify-content:space-between;color:#c7bfb3}
+    .owner-copy{padding:clamp(32px,4vw,62px);display:flex;flex-direction:column;justify-content:space-between;gap:38px}
+    .owner-serial{display:flex;justify-content:space-between;gap:16px;padding-bottom:18px;border-bottom:1px solid rgba(23,20,17,.18);color:#6c635a;overflow-wrap:anywhere}
+    .owner-copy h3{font-size:clamp(27px,3vw,48px);max-width:9ch;margin:20px 0 14px}
+    .owner-role{font:600 9px/1.65 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#82492e}
+    .owner-quote{font-size:clamp(18px,1.55vw,25px);line-height:1.52;color:#3e3832;max-width:24ch}
+    .owner-proof{padding-top:20px;border-top:1px solid rgba(23,20,17,.18);font:500 9px/1.7 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#70675e}
+    .owners-note{display:flex;justify-content:space-between;gap:30px;margin-top:30px;color:#746b61}
+
     /* Ownership covenant */
     .custody{position:relative;padding:clamp(120px,18vw,270px) var(--gutter);background:#0c0b0a;border-top:1px solid var(--line);overflow:hidden}
     .custody::before{content:"R43";position:absolute;right:-.04em;top:.06em;color:rgba(255,255,255,.018);font:400 clamp(250px,44vw,720px)/.8 var(--serif);letter-spacing:-.08em;pointer-events:none}
@@ -336,12 +418,18 @@
       .hero-data{bottom:28px;grid-template-columns:1fr 1fr}.hero-data div{flex-direction:column;gap:4px}
       .story-head,.product-intro,.signature,.calibre-head,.craft-head,.viewing{grid-template-columns:1fr}
       .story-head .lede,.calibre-head .lede,.craft-head .lede{margin:0}
-      .timeline-rail,.timeline-fill{left:25%}.moment{grid-template-columns:25% 75%}.moment-dot{left:25%}.moment-year{padding-right:24px}.moment-year .year{font-size:clamp(42px,12vw,78px)}.moment-copy{padding-left:34px}
+      .cinema-sticky{grid-template-columns:1fr;grid-template-rows:minmax(0,50svh) minmax(0,1fr);gap:0;padding:72px var(--gutter) 22px}
+      .chapter-visual{height:48svh;max-width:700px;margin:0 auto}
+      .chapter-copy{justify-content:flex-end;padding-top:4px}
+      .act-meta{padding-bottom:13px}.act-year{position:absolute;right:0;top:26px;margin:0;font-size:clamp(70px,18vw,128px)!important;opacity:.1;pointer-events:none}
+      .beats{min-height:170px}.beat{font-size:clamp(21px,4.5vw,31px);line-height:1.3;width:min(100%,35ch)}.act-ledger .beat,.act-shutdown .beat{font-size:clamp(19px,4vw,28px)}
+      .beat strong{margin-bottom:9px}.beat-meter{padding-top:12px}
       .product-title{grid-template-columns:1fr}.price{text-align:left}.product-title h2 span{margin-left:8vw}
       .spec-row{grid-template-columns:30% 1fr}.spec-row .desc{grid-column:2}
       .signature{min-height:auto}.wire-figure{max-width:620px}
       .calibre-grid{grid-template-columns:1fr}.calibre-visual{position:relative;top:auto;min-height:auto}.calibre-copy{padding-top:30px}
       .craft-item{grid-template-columns:90px 1fr}.craft-body{grid-column:2}.craft-num{font-size:70px}
+      .owners-head{grid-template-columns:1fr}.owners-head .lede{margin:0}.owner-grid{grid-template-columns:1fr}.owner-card:nth-child(3),.owner-card:nth-child(4){grid-template-columns:minmax(150px,.8fr) minmax(220px,1.2fr)}.owner-card:nth-child(3) .owner-image,.owner-card:nth-child(4) .owner-image{order:0}
       .custody-intro{grid-template-columns:1fr}.custody-intro .lede{margin:0}.custody-record{grid-template-columns:1fr}.serial-panel{border-right:0;border-bottom:1px solid var(--line);min-height:330px}
       .viewing{min-height:auto}.footer-top{align-items:flex-start;flex-direction:column}
     }
@@ -351,15 +439,20 @@
       .hero{padding-top:94px}.hero-copy h1{font-size:17vw}.watch-stage{width:103vw;margin-left:-6vw}.watch-caption{display:none}
       .hero-data{grid-template-columns:repeat(2,1fr)}
       .section-cap{grid-template-columns:auto 1fr}.section-cap span:last-child{display:none}
-      .story-head{gap:40px}.timeline-rail,.timeline-fill{left:70px}.moment{grid-template-columns:70px 1fr;min-height:auto;padding-bottom:110px}.moment-dot{left:70px}.moment-year{position:relative;top:auto;padding-right:20px}.moment-year .year{font-size:32px;writing-mode:vertical-rl;transform:rotate(180deg);margin-left:auto}.moment-year .index{display:none}.moment-copy{padding-left:27px}.archive-note{grid-template-columns:1fr;gap:8px}
+      .story-intro{min-height:82svh}.story-head{gap:40px}.story-head h2{font-size:14vw}
+      .cinema-sticky{grid-template-rows:minmax(0,44svh) minmax(0,1fr);padding:66px 18px 16px}
+      .chapter-visual{height:42svh}.chapter-visual::before{inset:2%}.visual-caption{left:4%;right:4%;bottom:4%}
+      .act-meta{padding-bottom:10px}.beats{min-height:205px}.beat{font-size:clamp(19px,5.8vw,24px);line-height:1.25}.act-ledger .beat,.act-shutdown .beat{font-size:clamp(18px,5.2vw,22px);line-height:1.3}.beat strong{font-size:7px;letter-spacing:.19em}.beat-meter{font-size:7px;gap:9px}
       .product-title h2{font-size:22vw}.product-title h2 span{margin-left:0}.price{white-space:normal}.spec-row{grid-template-columns:1fr;gap:12px}.spec-row .desc{grid-column:1}
       .calibre-numbers{grid-template-columns:repeat(2,1fr);row-gap:36px}.calibre-numbers div:last-child{grid-column:1/3}
       .craft-item{grid-template-columns:62px 1fr}.craft-num{font-size:48px}.craft-body{grid-template-columns:1fr}.material-disc{width:120px;height:120px;margin-top:18px}
+      .owner-grid{border-left:0}.owner-card,.owner-card:nth-child(3),.owner-card:nth-child(4){grid-template-columns:1fr;min-height:0;border-left:1px solid rgba(23,20,17,.2)}.owner-card:nth-child(3) .owner-image,.owner-card:nth-child(4) .owner-image{order:0}.owner-image{position:relative;min-height:108vw;max-height:500px}.owner-portrait>g{filter:none}.owner-copy{padding:30px 24px 36px}.owners-note{flex-direction:column;gap:10px}
       .covenant{grid-template-columns:32px 1fr;padding:28px 0}.covenant p{grid-column:2}.serial-panel{padding:34px 24px}
       .appointment{grid-template-columns:1fr;gap:4px}.footer-mark{font-size:10vw}
     }
     @media(prefers-reduced-motion:reduce){
-      html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.route-map .pulse{animation:none}.watch-stage svg{transition:none}.movement-layer{transition:none}
+      html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.route-map .pulse{animation:none}.watch-stage svg,.watch-face,.movement-layer{transition:none}.watch-stage{cursor:default}
+      .cinema-chapter{height:auto}.cinema-sticky{position:relative;height:auto;min-height:100svh;overflow:visible;grid-template-rows:auto auto}.cinema-sticky::after{display:none}.chapter-visual{height:min(62svh,620px)}.beats{display:grid;gap:24px;min-height:0}.beat{position:relative;opacity:1!important;transform:none!important;width:min(100%,42ch)}.beat-meter{display:none}.watch-edge-view .edge-shine,.case-sweep{transition:none}
     }
   </style>
 </head>
@@ -374,6 +467,7 @@
       <a class="nav-link" href="#timepiece">Relay No. 43</a>
       <a class="nav-link" href="#calibre">Calibre T.43-1</a>
       <a class="nav-link" href="#craft">Atelier</a>
+      <a class="nav-link" href="#owners">Owners</a>
     </div>
     <a class="nav-view" href="#viewing">Private viewing</a>
   </nav>
@@ -397,7 +491,7 @@
         <div class="hero-archive"><i></i><span class="micro">A watch descended from that work</span></div>
       </div>
 
-      <figure class="watch-stage reveal is-visible delay-1" id="watchStage" aria-labelledby="watchTitle watchDesc">
+      <figure class="watch-stage reveal is-visible delay-1" id="watchStage" tabindex="0" aria-labelledby="watchTitle watchDesc" aria-describedby="turnReadout">
         <svg id="heroWatch" viewBox="0 0 700 860" role="img">
           <title id="watchTitle">TAVRIK Relay No. 43 in tantalum</title>
           <desc id="watchDesc">A dark enamel wristwatch with applied indices, polished hands and two central seconds hands used as a line comparator.</desc>
@@ -411,6 +505,10 @@
             <linearGradient id="tanDark" x1="0" y1="0" x2="1" y2="0">
               <stop offset="0" stop-color="#4b4e52"/><stop offset=".42" stop-color="#929599"/><stop offset=".52" stop-color="#e2e1dd"/><stop offset=".64" stop-color="#686c71"/><stop offset="1" stop-color="#34373b"/>
             </linearGradient>
+            <linearGradient id="caseSpecular" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".32" stop-color="#fff" stop-opacity=".03"/><stop offset=".47" stop-color="#fff" stop-opacity=".72"/><stop offset=".515" stop-color="#dbe0e1" stop-opacity=".14"/><stop offset=".63" stop-color="#fff" stop-opacity=".36"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+            </linearGradient>
+            <pattern id="brushedMetal" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(17)"><path d="M0 .5H7 M0 3.5H7 M0 6.5H7" stroke="#fff" stroke-width=".35" opacity=".16"/></pattern>
             <radialGradient id="dial" cx="34%" cy="25%" r="82%">
               <stop offset="0" stop-color="#34302c"/><stop offset=".24" stop-color="#1b1917"/><stop offset=".62" stop-color="#0b0b0a"/><stop offset="1" stop-color="#020202"/>
             </radialGradient>
@@ -433,8 +531,10 @@
               <stop offset="0" stop-color="rgba(255,255,255,.14)"/><stop offset=".25" stop-color="rgba(255,255,255,.03)"/><stop offset=".55" stop-color="rgba(255,255,255,0)"/>
             </radialGradient>
             <filter id="shadow" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#000" flood-opacity=".7"/></filter>
-            <filter id="handShadow" x="-60%" y="-60%" width="220%" height="220%"><feDropShadow dx="2" dy="4" stdDeviation="3" flood-color="#000" flood-opacity=".8"/></filter>
+            <filter id="handShadow" x="-60%" y="-60%" width="220%" height="220%"><feDropShadow dx="3" dy="7" stdDeviation="4.2" flood-color="#000" flood-opacity=".92"/><feDropShadow dx="-1" dy="-1" stdDeviation=".7" flood-color="#fff" flood-opacity=".2"/></filter>
+            <filter id="softSheen" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="9"/></filter>
             <clipPath id="dialClip"><circle cx="350" cy="430" r="222"/></clipPath>
+            <clipPath id="caseClip"><circle cx="350" cy="430" r="285"/></clipPath>
           </defs>
 
           <g id="watchFront" class="watch-face watch-face-front">
@@ -475,6 +575,8 @@
           <!-- case and bezel -->
           <circle cx="350" cy="430" r="288" fill="#33363a" filter="url(#shadow)"/>
           <circle cx="350" cy="430" r="285" fill="url(#tan)"/>
+          <circle cx="350" cy="430" r="281" fill="url(#brushedMetal)" opacity=".44"/>
+          <g class="case-sweep" clip-path="url(#caseClip)"><ellipse cx="245" cy="416" rx="72" ry="356" fill="url(#caseSpecular)" transform="rotate(18 245 416)" filter="url(#softSheen)"/><path d="M126 360A236 236 0 0 1 297 185" fill="none" stroke="#fff" stroke-width="4" opacity=".26"/><path d="M573 388A237 237 0 0 1 487 600" fill="none" stroke="#fff" stroke-width="2" opacity=".14"/></g>
           <path d="M157 220 A285 285 0 0 1 352 145" fill="none" stroke="#fff" stroke-width="2" opacity=".38"/>
           <path d="M541 640 A285 285 0 0 1 632 424" fill="none" stroke="#f3f0e8" stroke-width="2" opacity=".26"/>
           <circle cx="350" cy="430" r="265" fill="#45484d"/>
@@ -539,6 +641,8 @@
             </g>
             <circle cx="350" cy="430" r="288" fill="#35383c" filter="url(#shadow)"/>
             <circle cx="350" cy="430" r="285" fill="url(#tan)"/>
+            <circle cx="350" cy="430" r="281" fill="url(#brushedMetal)" opacity=".42"/>
+            <g class="case-sweep" clip-path="url(#caseClip)"><ellipse cx="245" cy="416" rx="72" ry="356" fill="url(#caseSpecular)" transform="rotate(18 245 416)" filter="url(#softSheen)"/><path d="M126 360A236 236 0 0 1 297 185" fill="none" stroke="#fff" stroke-width="4" opacity=".25"/></g>
             <path d="M157 220 A285 285 0 0 1 352 145" fill="none" stroke="#fff" stroke-width="2" opacity=".38"/>
             <circle cx="350" cy="430" r="258" fill="#202225" stroke="#d8d6d0" stroke-width="1.2"/>
             <circle cx="350" cy="430" r="246" fill="#0b0c0d" stroke="#666a6e" stroke-width="2"/>
@@ -578,8 +682,21 @@
             <circle cx="350" cy="430" r="246" fill="none" stroke="#f6f1e8" opacity=".2"/>
           </g>
         </svg>
+        <svg class="watch-edge-view" id="watchEdge" viewBox="0 0 150 620" aria-hidden="true">
+          <defs><linearGradient id="edgeMetal" x1="0" x2="1"><stop stop-color="#303338"/><stop offset=".18" stop-color="#d7d8d5"/><stop offset=".32" stop-color="#666a70"/><stop offset=".48" stop-color="#f0eee8"/><stop offset=".61" stop-color="#73777c"/><stop offset=".84" stop-color="#c1c3c1"/><stop offset="1" stop-color="#282b2f"/></linearGradient><linearGradient id="edgeGlass" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#080909"/><stop offset=".45" stop-color="#4f575b"/><stop offset=".55" stop-color="#d9e0df"/><stop offset="1" stop-color="#080909"/></linearGradient><filter id="edgeShadow"><feDropShadow dx="8" dy="16" stdDeviation="12" flood-color="#000" flood-opacity=".72"/></filter></defs>
+          <g filter="url(#edgeShadow)">
+            <path d="M52 112L59 9H91L98 112Z M52 508L59 611H91L98 508Z" fill="#171513" stroke="#6f6258"/>
+            <path d="M47 112Q24 142 24 206V414Q24 480 47 508H103Q126 480 126 414V206Q126 142 103 112Z" fill="url(#edgeMetal)" stroke="#e2e0db" stroke-opacity=".5"/>
+            <rect x="34" y="148" width="82" height="324" rx="39" fill="#36393d"/>
+            <rect x="41" y="154" width="68" height="312" rx="34" fill="url(#edgeGlass)"/>
+            <path class="edge-shine" d="M57 160Q47 310 57 460" fill="none" stroke="#fff" stroke-width="5" opacity=".48"/>
+            <path d="M105 262H133V358H105Z" fill="url(#edgeMetal)"/><path d="M121 270V350 M128 273V347" stroke="#373a3e" stroke-width="2"/>
+            <path d="M31 175Q22 310 31 445" fill="none" stroke="#fff" stroke-opacity=".3"/>
+          </g>
+        </svg>
         <figcaption class="watch-caption"><span class="micro">Relay No. 43</span><span class="eyebrow">Tantalum · 39.4 mm</span></figcaption>
         <button class="watch-turn" id="watchTurn" type="button" aria-pressed="false">View calibre side</button>
+        <span class="turn-readout" id="turnReadout">Drag to turn · 000° · dial</span>
       </figure>
 
       <div class="hero-spec reveal is-visible delay-2">
@@ -607,84 +724,169 @@
       </div>
     </section>
 
-    <section class="story" id="archive" aria-labelledby="archive-title">
-      <div class="section-cap reveal"><span class="eyebrow">I · The archive</span><i class="line"></i><span class="eyebrow">1872 — 2026</span></div>
+    <section class="story-intro" id="archive" aria-labelledby="archive-title">
+      <div class="section-cap reveal"><span class="eyebrow">I · The archive</span><i class="line"></i><span class="eyebrow">Four acts · one second</span></div>
       <div class="story-head">
         <h2 class="reveal" id="archive-title">The same second,<br>638 kilometres apart.</h2>
-        <p class="lede reveal delay-1">The Tavriks were not watchmakers. They were the people called when Poti said noon, Tiflis said twelve-oh-one, and the Baku night train had already left.</p>
-      </div>
-
-      <div class="timeline" id="timeline">
-        <div class="timeline-rail" aria-hidden="true"></div>
-        <div class="timeline-fill" id="timelineFill" aria-hidden="true"></div>
-
-        <article class="moment reveal">
-          <div class="moment-year"><span class="year">1872</span><span class="index eyebrow">Ledger 01</span></div><i class="moment-dot" aria-hidden="true"></i>
-          <div class="moment-copy">
-            <div class="moment-place eyebrow">7 October · Poti–Tiflis Railway · Tiflis Junction</div>
-            <h3>Seven clocks and one boy with a key.</h3>
-            <p class="body-copy">When the first passenger timetable was posted on the Poti–Tiflis line, nineteen-year-old Aram Tavrik was the junior brassworker in the junction telegraph room. His morning work was unremarkable: unlock seven English station regulators, wind them, and compare each against the noon signal sent east from Poti.</p>
-            <p class="body-copy">What troubled him was not that the clocks differed. It was that they differed by a pattern. The farther a signal travelled through damp relay boxes and hand-soldered joins, the later it arrived.</p>
-            <div class="archive-note"><span>Object 01.7</span><strong>Nickel winding key · initials A.T. · telegraph stores issue stamp 4/72</strong></div>
-          </div>
-        </article>
-
-        <article class="moment reveal">
-          <div class="moment-year"><span class="year">1883</span><span class="index eyebrow">Ledger 43</span></div><i class="moment-dot" aria-hidden="true"></i>
-          <div class="moment-copy">
-            <div class="moment-place eyebrow">12 May · Line Table 43 · Tiflis to Baku</div>
-            <h3>The hand that was allowed to wait.</h3>
-            <p class="body-copy">The Baku extension added forty-one relay points and a second railway time zone. Aram built a comparator with two co-axial seconds hands. One continued with the master regulator. The other could be stopped at the instant the telegraph click arrived. Their separation made the line’s delay visible without ever arresting the clock.</p>
-            <p class="body-copy">At 21:00 that night, the copper hand stopped 0.43 seconds behind the pale one. Aram drew a box around the number. The telegraph office called the instrument Line Table 43. The family called the room behind its battery bank their workshop.</p>
-            <div class="archive-note"><span>Rate 21:00</span><strong>Tiflis master to Baku terminus · 638 km · 41 relays · mean delay 0.43 s</strong></div>
-          </div>
-        </article>
-
-        <article class="moment reveal">
-          <div class="moment-year"><span class="year">1902</span><span class="index eyebrow">Ledger 91</span></div><i class="moment-dot" aria-hidden="true"></i>
-          <div class="moment-copy">
-            <div class="moment-place eyebrow">17 Elizavetinskaya Street · Tiflis</div>
-            <h3>Mariam writes everything down.</h3>
-            <p class="body-copy">Aram’s daughter Mariam Tavrik took the rate bench on 4 February 1902. She changed the workshop’s habit from weekly averages to individual readings: station, weather, relay count, arrival error, correction made. In thirty-two years she entered 113,706 comparisons in eight linen-bound volumes.</p>
-            <p class="body-copy">Her handwriting becomes smaller during winter, when the cotton-insulated wire took on moisture and the corrections multiplied. The present dial lettering follows the capitals on her title pages.</p>
-            <div class="archive-note"><span>Volume VIII</span><strong>2,184 pages · iron-gall ink · final entry 31 December 1933, 23:58</strong></div>
-          </div>
-        </article>
-
-        <article class="moment reveal">
-          <div class="moment-year"><span class="year">1921</span><span class="index eyebrow">Apparatus 43</span></div><i class="moment-dot" aria-hidden="true"></i>
-          <div class="moment-copy">
-            <div class="moment-place eyebrow">3 December · Transcaucasian Railway Inventory</div>
-            <h3>The workshop disappears. The work does not.</h3>
-            <p class="body-copy">The rate room was absorbed into the state railway and every tool received a number. The Tavrik name was planed from the comparator’s mahogany case; a brass plate reading <em>Railway Apparatus 43</em> replaced it. Mariam stayed as chief ratekeeper because nobody else knew why the Baku line gained three tenths in rain.</p>
-            <p class="body-copy">For the next forty-seven years the family made no object bearing its name. They kept the line correct.</p>
-            <div class="archive-note"><span>Inventory 1921/6</span><strong>Comparator, paired seconds · state asset 0043 · operator: M. A. Tavrik</strong></div>
-          </div>
-        </article>
-
-        <article class="moment reveal">
-          <div class="moment-year"><span class="year">1948</span><span class="index eyebrow">Cabinet 6</span></div><i class="moment-dot" aria-hidden="true"></i>
-          <div class="moment-copy">
-            <div class="moment-place eyebrow">Navtlughi Depot · Telephone Exchange</div>
-            <h3>A clock kept alive inside a cupboard.</h3>
-            <p class="body-copy">Electrification made the mechanical master regulator officially redundant. Ratekeeper Ana Tavrik moved it sixteen metres into the telephone exchange and fitted it inside Battery Cabinet 6, behind two rows of disconnected fuses. Every Friday before dawn she opened the doors, wound it, and copied its rate onto a card.</p>
-            <p class="body-copy">The regulator continued to send an unofficial comparison pulse until June 1968. Forty-six years of cards were found in the cabinet’s false back when the exchange was cleared in 1993.</p>
-            <div class="archive-note"><span>Card 1948/11</span><strong>“Do not connect. Time standard within.” · pencil, in Ana Tavrik’s hand</strong></div>
-          </div>
-        </article>
-
-        <article class="moment reveal">
-          <div class="moment-year"><span class="year">2026</span><span class="index eyebrow">Reference R43</span></div><i class="moment-dot" aria-hidden="true"></i>
-          <div class="moment-copy">
-            <div class="moment-place eyebrow">21 Atoneli Street · Tbilisi</div>
-            <h3>The comparator becomes small enough to wear.</h3>
-            <p class="body-copy">In 2019, mechanical engineer Eka Tavrik and watchmaker Sandro Meskhi rebuilt the paired-hand mechanism from Mariam’s section drawings. Seven prototypes followed. The eighth held a two-tenths reading after ten thousand resets.</p>
-            <p class="body-copy">Relay No. 43 is the first Tavrik object in one hundred and five years. It is assembled by five people, in the city where the line once began.</p>
-            <div class="archive-note"><span>Annual work</span><strong>18 watches · 1 calibre · no collections, variants, or boutique editions</strong></div>
-          </div>
-        </article>
+        <p class="lede reveal delay-1">The Tavriks were not watchmakers. They were linekeepers: the people called when Poti said noon, Tiflis heard it late, and the Baku night train had already left.</p>
       </div>
     </section>
+
+    <div class="cinema" id="storyCinema" aria-label="The Tavrik archive, told in four scroll-driven acts">
+      <article class="cinema-chapter act-wire" data-act="wire" style="--chapter-height:610svh" aria-labelledby="act-wire-title">
+        <div class="cinema-sticky">
+          <figure class="chapter-visual" aria-label="A regulator, the Poti–Tiflis–Baku wire and paired comparator hands answer the story as it is read">
+            <svg class="chapter-art" viewBox="0 0 900 740" role="img">
+              <defs>
+                <radialGradient id="wireClock" cx="35%" cy="28%" r="75%"><stop offset="0" stop-color="#2b2824"/><stop offset=".55" stop-color="#11100f"/><stop offset="1" stop-color="#050505"/></radialGradient>
+                <linearGradient id="wireBrass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ecd3a0"/><stop offset=".35" stop-color="#826846"/><stop offset=".62" stop-color="#d0b17b"/><stop offset="1" stop-color="#54422d"/></linearGradient>
+                <filter id="signalGlow"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+              </defs>
+              <rect x="62" y="54" width="776" height="596" rx="2" class="fine"/>
+              <g transform="translate(330 314)">
+                <circle r="205" fill="url(#wireBrass)" opacity=".92"/>
+                <circle r="196" fill="#24211d"/>
+                <circle r="182" fill="url(#wireClock)" stroke="#6e6254"/>
+                <g class="regulator-ticks" stroke="#a99e90"><path d="M0 -166V-146 M83 -144L73 -127 M144 -83L127 -73 M166 0H146 M144 83L127 73 M83 144L73 127 M0 166V146 M-83 144L-73 127 M-144 83L-127 73 M-166 0H-146 M-144 -83L-127 -73 M-83 -144L-73 -127"/></g>
+                <text x="0" y="-88" text-anchor="middle" font-size="10">TIFLIS JUNCTION</text>
+                <text x="0" y="100" text-anchor="middle" font-size="8">REGULATOR III · DENT 1869</text>
+                <g class="reg-minute chapter-object"><path d="M-5 16 L-3 -112 L0 -132 L3 -112 L5 16Z" fill="#d9d4cb"/><circle r="8" fill="#aaa39a"/></g>
+                <g class="reg-second chapter-object"><path d="M-1 29 L-.8 -147 L.8 -147 L1 29Z" fill="#c98256"/><circle cy="-138" r="5" fill="none" stroke="#c98256"/><circle r="4" fill="#d4ccc0"/></g>
+                <g class="compare-copper chapter-object"><path d="M-1 20 L-.7 -146 L.7 -146 L1 20Z" fill="#c98256" opacity=".9"/></g>
+                <circle class="regulator-glow chapter-object" r="176" fill="none" stroke="#c98256" stroke-width="2"/>
+                <circle class="tap-ring tap-one chapter-object" cx="-165" cy="-25" r="22" fill="none" stroke="#c98256"/>
+                <circle class="tap-ring tap-two chapter-object" cx="-165" cy="-25" r="36" fill="none" stroke="#c98256"/>
+              </g>
+              <g transform="translate(88 579)">
+                <path class="fine" d="M0 0H710"/>
+                <path class="route-draw accent chapter-object" d="M10 0 C145 -76 258 56 355 -6 S558 -62 705 0" stroke-width="2"/>
+                <circle class="signal-dot chapter-object" cx="10" cy="0" r="7" fill="#c98256" filter="url(#signalGlow)"/>
+                <g class="station-label chapter-object" font-size="8"><circle cx="10" cy="0" r="4" fill="#c98256"/><text x="0" y="28">POTI</text><circle cx="236" cy="8" r="4" fill="#c98256"/><text x="207" y="37">TIFLIS</text><circle cx="472" cy="-22" r="4" fill="#c98256"/><text x="437" y="-42">YEVLAKH</text><circle cx="705" cy="0" r="4" fill="#c98256"/><text x="682" y="28">BAKU</text></g>
+              </g>
+              <g class="workshop-door chapter-object" transform="translate(704 132)" opacity="0"><rect width="90" height="174" fill="#12100f" stroke="#c98256"/><rect x="16" y="24" width="58" height="126" class="fine"/><circle cx="64" cy="88" r="3" fill="#c98256"/><text x="45" y="197" text-anchor="middle" font-size="7">17 ELIZAVETINSKAYA</text></g>
+              <text x="78" y="82" font-size="8">OBJECT 01.7 · NICKEL WINDING KEY · STORES STAMP 4/72</text>
+            </svg>
+            <figcaption class="visual-caption micro"><span>Signal path · west to east</span><span>Scroll carries the second</span></figcaption>
+          </figure>
+          <div class="chapter-copy">
+            <div class="act-meta eyebrow"><span class="act-index">Act I · The wire</span><span>1872 — 1883</span></div>
+            <h3 class="act-year" id="act-wire-title">1883</h3>
+            <div class="beats">
+              <p class="beat" data-beat="0"><strong>7 October 1872 · 11:57</strong>At Tiflis Junction, nineteen-year-old Aram Tavrik unlocked seven English regulators, wound them clockwise, then tapped each glass twice so the porters knew the comparison had begun.</p>
+              <p class="beat" data-beat="1"><strong>The noon ritual</strong>At noon, the Poti signal clicked through the Siemens relay, and Aram set every minute hand while the public platform clock remained covered with a black cloth.</p>
+              <p class="beat" data-beat="2"><strong>12 May 1883 · Line Table 43</strong>When the Baku extension opened, the ritual crossed 638 kilometres, 41 relay points and the stations at Mikhailovo, Yevlakh and Balajari.</p>
+              <p class="beat" data-beat="3"><strong>21:00 · the received second</strong>A return click from Baku reached Aram’s bench 0.43 seconds after the pale hand, so he stopped a copper witness hand at the instant the second arrived.</p>
+              <p class="beat" data-beat="4"><strong>Rate boxed in red</strong>Aram carried the comparator through the battery room to 17 Elizavetinskaya Street, where the first Tavrik workshop occupied one windowless room behind the wet cells.</p>
+            </div>
+            <div class="beat-meter eyebrow"><span class="now">Sentence <b>01</b></span><i></i><span>05</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="cinema-chapter act-ledger" data-act="ledger" style="--chapter-height:610svh" aria-labelledby="act-ledger-title">
+        <div class="cinema-sticky">
+          <figure class="chapter-visual" aria-label="Mariam Tavrik's rate ledger fills as each sentence appears">
+            <svg class="chapter-art" viewBox="0 0 900 740" role="img">
+              <defs><filter id="paperShadow"><feDropShadow dx="0" dy="24" stdDeviation="22" flood-color="#30271e" flood-opacity=".22"/></filter><filter id="inkBleed"><feGaussianBlur stdDeviation=".28"/></filter></defs>
+              <g class="archive-card" filter="url(#paperShadow)" transform="rotate(-1.4 450 365)">
+                <rect x="116" y="54" width="668" height="624" rx="3" fill="#f3ede2" stroke="#b6aa9b"/>
+                <path d="M192 54V678 M116 138H784" stroke="#a4654b" opacity=".45"/>
+                <g stroke="#b8aea1" opacity=".55"><path d="M116 190H784 M116 242H784 M116 294H784 M116 346H784 M116 398H784 M116 450H784 M116 502H784 M116 554H784 M116 606H784"/></g>
+                <text x="218" y="105" font-size="10" fill="#342f2a">LINE LEDGER · VOLUME III · M. A. TAVRIK</text>
+                <text x="138" y="174" font-size="7">DATE</text><text x="214" y="174" font-size="7">STATION / WEATHER / RELAYS / ERROR / CORRECTION</text>
+                <g class="ledger-entry entry-one chapter-object" fill="#342f2a" font-family="serif" font-size="16" font-style="italic"><text x="132" y="224">04.II.02</text><text x="215" y="224">Tiflis · clear · 17 · +0.18 · −0.06</text></g>
+                <g class="ledger-entry entry-two chapter-object" fill="#342f2a" font-family="serif" font-size="15" font-style="italic"><text x="132" y="276">05.II.02</text><text x="215" y="276">Mikhailovo · rain · 23 · +0.31 · −0.10</text></g>
+                <g class="ledger-entry entry-three chapter-object" fill="#342f2a" font-family="serif" font-size="13" font-style="italic"><text x="132" y="328">06.II.02</text><text x="215" y="328">Yevlakh · sleet · 31 · +0.37 · −0.14</text></g>
+                <path class="ledger-writing accent chapter-object" d="M216 376 C269 343 313 401 360 369 S448 386 497 365 S589 395 654 369" stroke-width="1.4" filter="url(#inkBleed)"/>
+                <g class="rain-lines chapter-object" stroke="#496173" opacity="0"><path d="M610 420l-16 38 M640 414l-16 38 M670 422l-16 38 M700 414l-16 38"/></g>
+                <g class="inventory-plate chapter-object" transform="translate(267 505)"><rect width="374" height="86" rx="4" fill="#a88551" stroke="#4b3825"/><circle cx="20" cy="20" r="5" fill="#463420"/><circle cx="354" cy="20" r="5" fill="#463420"/><circle cx="20" cy="66" r="5" fill="#463420"/><circle cx="354" cy="66" r="5" fill="#463420"/><text x="187" y="40" text-anchor="middle" font-size="10" fill="#2a1f16">TRANSCAUCASIAN RAILWAY</text><text x="187" y="61" text-anchor="middle" font-size="9" fill="#2a1f16">APPARATUS 0043 · 3.XII.1921</text></g>
+              </g>
+              <g class="ledger-pen chapter-object" transform="translate(700 154) rotate(26)"><path d="M0 0L18 290L4 322L-10 291Z" fill="#322c27"/><path d="M4 322L7 344L-2 327Z" fill="#824429"/></g>
+              <text x="80" y="700" font-size="8">8 LINEN VOLUMES · 2,184 PAGES · 113,706 COMPARISONS</text>
+            </svg>
+            <figcaption class="visual-caption micro"><span>Iron-gall ink · linen volume III</span><span>The record becomes the mechanism</span></figcaption>
+          </figure>
+          <div class="chapter-copy">
+            <div class="act-meta eyebrow"><span class="act-index">Act II · The ledger</span><span>1902 — 1921</span></div>
+            <h3 class="act-year" id="act-ledger-title">1902</h3>
+            <div class="beats">
+              <p class="beat" data-beat="0"><strong>4 February 1902 · rate bench</strong>Aram’s daughter Mariam took the key, ruled a fresh page and replaced the workshop’s weekly averages with one entry for every received signal.</p>
+              <p class="beat" data-beat="1"><strong>Five columns, no excuses</strong>She wrote station, weather, relay count, arrival error and correction made before the next click could erase the circumstances.</p>
+              <p class="beat" data-beat="2"><strong>Thirty-two years</strong>Mariam entered 113,706 comparisons in eight linen-bound volumes whose final page is dated 31 December 1933 at 23:58.</p>
+              <p class="beat" data-beat="3"><strong>Winter handwriting</strong>Her script contracts in rain because the cotton-insulated wire absorbed moisture and every smaller correction had to fit beside the last.</p>
+              <p class="beat" data-beat="4"><strong>3 December 1921 · inventory 1921/6</strong>The state railway planed Tavrik from the mahogany case and riveted on Apparatus 0043, but kept Mariam because nobody else knew why the Baku line gained three tenths in rain.</p>
+            </div>
+            <div class="beat-meter eyebrow"><span class="now">Sentence <b>01</b></span><i></i><span>05</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="cinema-chapter act-shutdown" data-act="shutdown" style="--chapter-height:610svh" aria-labelledby="act-shutdown-title">
+        <div class="cinema-sticky">
+          <figure class="chapter-visual" aria-label="Battery Cabinet 6 opens, the regulator pulses, and a 1968 rate card enters its false back">
+            <svg class="chapter-art" viewBox="0 0 900 740" role="img">
+              <defs><linearGradient id="cabinetSteel" x1="0" x2="1"><stop offset="0" stop-color="#202123"/><stop offset=".5" stop-color="#4e4e4c"/><stop offset="1" stop-color="#18191a"/></linearGradient><filter id="redGlow"><feGaussianBlur stdDeviation="9" result="r"/><feMerge><feMergeNode in="r"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+              <rect x="142" y="62" width="616" height="612" rx="5" fill="#111214" stroke="#5d5b56" stroke-width="2"/>
+              <rect x="194" y="116" width="512" height="492" fill="#08090a" stroke="#363638"/>
+              <g class="cabinet-interior">
+                <g transform="translate(450 344)"><circle r="142" fill="#171717" stroke="#6a665e" stroke-width="5"/><circle r="126" fill="#0b0b0b" stroke="#393733"/><g stroke="#aaa49b"><path d="M0 -111V-96 M56 -97L48 -83 M97 -56L83 -48 M111 0H96 M97 56L83 48 M56 97L48 83 M0 111V96 M-56 97L-48 83 M-97 56L-83 48 M-111 0H-96 M-97 -56L-83 -48 M-56 -97L-48 -83"/></g><g class="reg-minute chapter-object"><path d="M-4 12L-2 -78L0 -94L2 -78L4 12Z" fill="#ded9d0"/></g><g class="reg-second chapter-object"><path d="M-1 22L-.6 -105L.6 -105L1 22Z" fill="#b34f3d"/><circle r="5" fill="#dad5cc"/></g></g>
+                <g fill="#26272a" stroke="#78756e"><rect x="236" y="144" width="48" height="120"/><rect x="616" y="144" width="48" height="120"/></g>
+                <g stroke="#77736c"><path d="M247 162h26 M247 181h26 M247 200h26 M247 219h26 M247 238h26 M627 162h26 M627 181h26 M627 200h26 M627 219h26 M627 238h26"/></g>
+                <path class="cabinet-pulse chapter-object" d="M238 543H335L353 514L377 571L399 536H473L492 520L511 553L531 543H662" fill="none" stroke="#b34f3d" stroke-width="2" filter="url(#redGlow)"/>
+              </g>
+              <g class="cabinet-door-left chapter-object"><path d="M142 62H450V674H142Z" fill="url(#cabinetSteel)" stroke="#77736d"/><rect x="178" y="102" width="228" height="530" fill="none" stroke="#292a2c"/><circle cx="394" cy="368" r="7" fill="#9d9a92"/></g>
+              <g class="cabinet-door-right chapter-object"><path d="M450 62H758V674H450Z" fill="url(#cabinetSteel)" stroke="#77736d"/><rect x="494" y="102" width="228" height="530" fill="none" stroke="#292a2c"/><circle cx="506" cy="368" r="7" fill="#9d9a92"/></g>
+              <g class="rate-card archive-card chapter-object" transform="translate(306 415)"><rect width="288" height="174" fill="#d8d0c4" stroke="#7a7166"/><path d="M18 42H270 M18 70H270 M18 98H270 M18 126H270" stroke="#8c8276" opacity=".55"/><path d="M52 12V160" stroke="#a54f3c" opacity=".6"/><text x="70" y="33" font-size="8" fill="#342f2a">FRIDAY RATE · 04:40 · CABINET 6</text><text x="72" y="91" font-size="11" fill="#342f2a">+ 0.21 s / 96 turns</text><text x="72" y="145" font-size="8" fill="#342f2a">A. TAVRIK · NAVTLUGHI</text></g>
+              <g class="cabinet-note chapter-object" transform="translate(552 205) rotate(-4)"><rect width="164" height="92" fill="#ded6ca"/><text x="82" y="36" text-anchor="middle" font-size="8" fill="#27231f">DO NOT CONNECT.</text><text x="82" y="57" text-anchor="middle" font-size="8" fill="#27231f">TIME STANDARD WITHIN.</text></g>
+              <rect class="shutdown-bar chapter-object" x="142" y="62" width="0" height="612" fill="#080808"/>
+              <text x="142" y="706" font-size="8">BATTERY CABINET 6 · NAVTLUGHI TELEPHONE EXCHANGE</text>
+            </svg>
+            <figcaption class="visual-caption micro"><span>Friday rate · 04:40</span><span>The cabinet closes in 1968</span></figcaption>
+          </figure>
+          <div class="chapter-copy">
+            <div class="act-meta eyebrow"><span class="act-index">Act III · The shutdown</span><span>1948 — 1968</span></div>
+            <h3 class="act-year" id="act-shutdown-title">1968</h3>
+            <div class="beats">
+              <p class="beat" data-beat="0"><strong>14 January 1948 · Navtlughi depot</strong>When electrification retired the mechanical master, ratekeeper Ana Tavrik moved it sixteen metres from the rate room into the telephone exchange.</p>
+              <p class="beat" data-beat="1"><strong>Battery Cabinet 6</strong>She fitted the regulator behind two rows of disconnected fuses and left the doors looking properly dead.</p>
+              <p class="beat" data-beat="2"><strong>Every Friday · 04:40</strong>Before the first shunting engine sounded, Ana opened the cabinet, wound exactly 96 turns and copied the rate onto a blue-edged card.</p>
+              <p class="beat" data-beat="3"><strong>The false back</strong>Each card slid behind her pencilled warning: “Do not connect—time standard within.”</p>
+              <p class="beat" data-beat="4"><strong>28 June 1968 · 12:00</strong>When a quartz rack accepted the new Moscow radio pulse, Ana let the regulator transmit once more and closed Cabinet 6 without entering its retirement in the log.</p>
+            </div>
+            <div class="beat-meter eyebrow"><span class="now">Sentence <b>01</b></span><i></i><span>05</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="cinema-chapter act-discovery" data-act="discovery" style="--chapter-height:610svh" aria-labelledby="act-discovery-title">
+        <div class="cinema-sticky">
+          <figure class="chapter-visual" aria-label="The cabinet's hidden cards are found and their lines resolve into Relay No. 43">
+            <svg class="chapter-art" viewBox="0 0 900 740" role="img">
+              <defs><filter id="drawingShadow"><feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#3d332a" flood-opacity=".2"/></filter></defs>
+              <g class="discovery-drawer chapter-object" transform="translate(94 118)"><rect x="0" y="0" width="712" height="470" fill="#cac1b4" stroke="#6d645b"/><rect x="28" y="26" width="656" height="418" fill="#463f39" stroke="#81766b"/><circle cx="356" cy="450" r="8" fill="#201d1a"/></g>
+              <g class="discovery-stack chapter-object" transform="translate(230 174)" filter="url(#drawingShadow)"><rect x="-24" y="20" width="490" height="322" fill="#b9afa2" stroke="#756b61" transform="rotate(-5 220 170)"/><rect x="12" y="2" width="490" height="322" fill="#d7cec1" stroke="#756b61" transform="rotate(3 250 160)"/><rect width="490" height="322" fill="#eee6da" stroke="#756b61"/><path d="M30 58H460 M30 100H460 M30 142H460 M30 184H460 M30 226H460 M30 268H460" stroke="#a59a8d"/><path d="M84 20V302" stroke="#9f5b43" opacity=".55"/><text x="112" y="46" font-size="8" fill="#342f2a">RATE CARD 1968/26 · CABINET 6</text><text x="111" y="127" font-size="13" fill="#342f2a">+0.19 · received 12:00:00.43</text><text x="111" y="250" font-size="8" fill="#342f2a">A. TAVRIK · LAST MECHANICAL PULSE</text></g>
+              <g class="drawing-lines chapter-object" opacity="0"><path class="drawing-line accent" d="M170 625 C248 530 298 490 365 434 S520 326 699 144" stroke-width="1.6"/><path class="drawing-line ink" d="M206 648 C298 554 384 512 441 434 S548 285 728 190" stroke-width="1"/><path class="drawing-line fine" d="M130 601 C264 577 332 534 399 462 S523 312 668 122"/></g>
+              <g class="prototype-marks chapter-object" transform="translate(118 646)" opacity="0"><g fill="none" stroke="#8a4a2e"><circle cx="0" r="9"/><circle cx="38" r="9"/><circle cx="76" r="9"/><circle cx="114" r="9"/><circle cx="152" r="9"/><circle cx="190" r="9"/><circle cx="228" r="9"/><circle cx="266" r="9" fill="#8a4a2e"/></g><text x="304" y="4" font-size="8">PROTOTYPE VIII · 10,000 RESETS</text></g>
+              <g class="watch-outline chapter-object" transform="translate(650 334)" opacity="0"><path d="M-70 -118L-54 -246H54L70 -118 M-70 118L-54 246H54L70 118" class="fine"/><circle r="154" fill="#e4ddd1" stroke="#8a4a2e" stroke-width="2"/><circle r="132" fill="none" stroke="#171411"/><circle r="114" fill="none" stroke="#80766d"/><path d="M0 18V-82 M0 22L37 -91" stroke="#171411" stroke-width="3"/><path d="M0 22L34 -88" stroke="#8a4a2e" stroke-width="2"/><circle r="7" fill="#8a4a2e"/><text x="0" y="78" text-anchor="middle" font-size="8">RELAY NO. 43</text></g>
+              <text x="94" y="88" font-size="8">17 JUNE 1993 · FALSE BACK OPENED BY GIORGI TEVZADZE</text>
+            </svg>
+            <figcaption class="visual-caption micro"><span>46 years of rate cards</span><span>The line resolves into a watch</span></figcaption>
+          </figure>
+          <div class="chapter-copy">
+            <div class="act-meta eyebrow"><span class="act-index">Act IV · The return</span><span>1993 — 2026</span></div>
+            <h3 class="act-year" id="act-discovery-title">1993</h3>
+            <div class="beats">
+              <p class="beat" data-beat="0"><strong>17 June 1993 · 09:20</strong>While clearing the exchange, electrician Giorgi Tevzadze found that Cabinet 6 was 31 millimetres shallower inside than outside and levered free its false back.</p>
+              <p class="beat" data-beat="1"><strong>Object 6/46</strong>Behind it lay 46 years of rate cards, the final one recording a received second at 12:00:00.43.</p>
+              <p class="beat" data-beat="2"><strong>2019 · 21 Atoneli Street</strong>Mechanical engineer Eka Tavrik and watchmaker Sandro Meskhi redrew the paired-hand mechanism from section lines Ana had sketched along the card edges.</p>
+              <p class="beat" data-beat="3"><strong>Prototype VIII</strong>Seven mechanisms recoiled or lost rate, while the eighth held a two-tenths reading after 10,000 resets.</p>
+              <p class="beat" data-beat="4"><strong>21 September 2026 · Relay 01</strong>The first Tavrik object in 105 years left the bench with its pale and copper hands agreeing—and with its 43-day rate ledger beside it.</p>
+            </div>
+            <div class="beat-meter eyebrow"><span class="now">Sentence <b>01</b></span><i></i><span>05</span></div>
+          </div>
+        </div>
+      </article>
+    </div>
 
     <section class="timepiece" id="timepiece" aria-labelledby="timepiece-title">
       <div class="section-cap reveal"><span class="eyebrow">II · The timepiece</span><i class="line"></i><span class="eyebrow">Reference R43 · TA</span></div>
@@ -838,8 +1040,62 @@
       </div>
     </section>
 
+    <section class="owners" id="owners" aria-labelledby="owners-title">
+      <div class="section-cap reveal"><span class="eyebrow">V · The owners’ archive</span><i class="line"></i><span class="eyebrow">Four of eighteen · 2026</span></div>
+      <div class="owners-head">
+        <h2 class="reveal" id="owners-title">Carried for<br>the work.</h2>
+        <p class="lede reveal delay-1">A watch earns proof away from the atelier. We asked four private owners to sit where they use Relay No. 43—and to name the hour in which it became theirs.</p>
+      </div>
+      <div class="owner-grid">
+        <article class="owner-card reveal">
+          <figure class="owner-image">
+            <svg class="owner-portrait" viewBox="0 0 420 560" role="img" aria-label="Archival-style portrait of fictional railway historian Salome Dadiani">
+              <defs><linearGradient id="salomeBg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#514940"/><stop offset=".55" stop-color="#211e1b"/><stop offset="1" stop-color="#0d0c0b"/></linearGradient><linearGradient id="salomeSkin" x1="0" x2="1"><stop stop-color="#d0bda8"/><stop offset=".5" stop-color="#8e7766"/><stop offset="1" stop-color="#4b3c32"/></linearGradient><filter id="salomeGrain"><feTurbulence baseFrequency=".75" numOctaves="3" seed="12" type="fractalNoise" result="n"/><feColorMatrix in="n" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 .16 0"/><feBlend in="SourceGraphic" mode="soft-light"/></filter></defs>
+              <g filter="url(#salomeGrain)"><rect width="420" height="560" fill="url(#salomeBg)"/><g opacity=".24" fill="none" stroke="#d8c5ad"><path d="M18 112H178V224H18Z M44 144h108 M44 168h92 M44 192h116"/><path d="M252 74v128 M278 74v128 M304 74v128 M330 74v128"/></g><path d="M44 560Q68 374 174 342Q213 328 248 344Q361 384 390 560Z" fill="#252321"/><path d="M125 560Q148 430 209 402Q277 435 306 560Z" fill="#3c3935"/><path d="M169 325L174 391Q211 419 243 389L246 316Z" fill="url(#salomeSkin)"/><path d="M146 176Q159 106 224 108Q290 111 299 181L278 285Q261 345 210 356Q158 338 140 278Z" fill="url(#salomeSkin)"/><path d="M139 244Q119 172 157 120Q191 74 248 103Q296 105 310 169Q285 144 261 150Q214 121 157 171L153 265Z" fill="#25211e"/><path d="M150 207Q182 180 216 188Q255 166 292 201L283 159Q231 121 165 166Z" fill="#171513"/><path d="M174 231q19-12 38 1 M239 231q18-12 36 1" fill="none" stroke="#392c27" stroke-width="4" stroke-linecap="round"/><circle cx="195" cy="235" r="3" fill="#181513"/><circle cx="258" cy="235" r="3" fill="#181513"/><path d="M226 232Q216 270 224 278Q235 283 242 275" fill="none" stroke="#5f493d" stroke-width="3"/><path d="M197 302Q225 313 253 299" fill="none" stroke="#593f36" stroke-width="3"/><path d="M139 245Q126 235 125 263Q128 288 148 294 M294 242Q311 231 311 259Q306 282 288 290" fill="url(#salomeSkin)"/><path d="M112 476Q186 447 303 483" fill="none" stroke="#7d746b"/><g transform="translate(287 462) rotate(-11)"><rect x="-15" y="-10" width="42" height="54" rx="8" fill="#1b1917" stroke="#97938d"/><circle cx="6" cy="17" r="13" fill="#0a0a09" stroke="#c07c53"/><path d="M6 17V7M6 17l7 5" stroke="#d8d4cc"/></g></g>
+            </svg>
+            <figcaption class="micro"><span>Tbilisi · 07:42</span><span>R43–02</span></figcaption>
+          </figure>
+          <div class="owner-copy"><div><div class="owner-serial eyebrow"><span>Owner 02</span><span>Delivered 18.IX.26</span></div><h3>Salome Dadiani</h3><p class="owner-role">Railway systems historian · Tbilisi</p></div><blockquote class="owner-quote">“I stop the witness hand at the pencilled corrections in old timetables. The distance makes an error feel physical.”</blockquote><p class="owner-proof">Carried while cataloguing the Samtredia signal books · linen strap polished by archive cuffs</p></div>
+        </article>
+
+        <article class="owner-card reveal">
+          <figure class="owner-image">
+            <svg class="owner-portrait" viewBox="0 0 420 560" role="img" aria-label="Archival-style portrait of fictional paper conservator Arjun Mehta">
+              <defs><linearGradient id="arjunBg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#5d5041"/><stop offset=".52" stop-color="#29231e"/><stop offset="1" stop-color="#0c0b0a"/></linearGradient><linearGradient id="arjunSkin" x1="0" x2="1"><stop stop-color="#bd9272"/><stop offset=".5" stop-color="#7b5541"/><stop offset="1" stop-color="#3f2a22"/></linearGradient><filter id="arjunGrain"><feTurbulence baseFrequency=".7" numOctaves="3" seed="24" type="fractalNoise" result="n"/><feColorMatrix in="n" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 .17 0"/><feBlend in="SourceGraphic" mode="soft-light"/></filter></defs>
+              <g filter="url(#arjunGrain)"><rect width="420" height="560" fill="url(#arjunBg)"/><g opacity=".28" fill="#c9b79e"><rect x="22" y="65" width="136" height="184"/><path d="M38 88H141M38 113H125M38 138H143M38 163H118M38 188H139M38 213H106" stroke="#544638"/></g><path d="M36 560Q72 384 174 348Q228 329 279 354Q374 403 399 560Z" fill="#272522"/><path d="M108 560Q132 434 210 397Q292 434 319 560Z" fill="#48413b"/><path d="M169 319L174 389Q210 417 245 388L250 314Z" fill="url(#arjunSkin)"/><path d="M143 176Q155 106 220 102Q288 106 301 181L282 286Q263 344 214 352Q161 337 142 280Z" fill="url(#arjunSkin)"/><path d="M143 205Q128 141 175 102Q228 72 281 114Q305 139 302 183Q276 148 248 148Q203 115 155 165Z" fill="#1a1715"/><path d="M167 225q20-11 40 0 M240 224q19-11 38 0" fill="none" stroke="#33251e" stroke-width="4" stroke-linecap="round"/><circle cx="190" cy="229" r="3" fill="#16110e"/><circle cx="260" cy="229" r="3" fill="#16110e"/><path d="M221 228Q211 269 222 279Q233 281 242 273" fill="none" stroke="#573b2f" stroke-width="3"/><path d="M188 297Q219 313 251 298" fill="none" stroke="#442922" stroke-width="3"/><path d="M177 309Q211 337 258 309Q248 348 217 352Q187 347 177 309Z" fill="#24201d" opacity=".55"/><path d="M116 486Q211 454 316 486" fill="none" stroke="#8e8377"/><g transform="translate(113 453) rotate(10)"><rect x="-21" y="-7" width="45" height="58" rx="9" fill="#201d1a" stroke="#92908b"/><circle cx="2" cy="22" r="14" fill="#080808" stroke="#b8764f"/><path d="M2 22V11M2 22l8 6" stroke="#d4d0c7"/></g><g opacity=".4" fill="none" stroke="#cfb998"><path d="M300 88l62 18-19 68-62-18Z M314 108l29 8 M308 130l38 11"/></g></g>
+            </svg>
+            <figcaption class="micro"><span>Mumbai · 16:18</span><span>R43–05</span></figcaption>
+          </figure>
+          <div class="owner-copy"><div><div class="owner-serial eyebrow"><span>Owner 05</span><span>Delivered 02.X.26</span></div><h3>Arjun Mehta</h3><p class="owner-role">Paper conservator · Mumbai</p></div><blockquote class="owner-quote">“During humidification, minutes are too coarse. I hold the copper hand when the paper relaxes and write down the interval.”</blockquote><p class="owner-proof">Carried in a conservation studio at Fort · first service reserved for October 2031</p></div>
+        </article>
+
+        <article class="owner-card reveal">
+          <figure class="owner-image">
+            <svg class="owner-portrait" viewBox="0 0 420 560" role="img" aria-label="Archival-style portrait of fictional conductor Niko Shengelia">
+              <defs><linearGradient id="nikoBg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#484643"/><stop offset=".58" stop-color="#1d1c1b"/><stop offset="1" stop-color="#080808"/></linearGradient><linearGradient id="nikoSkin" x1="0" x2="1"><stop stop-color="#cfb39a"/><stop offset=".52" stop-color="#876b59"/><stop offset="1" stop-color="#46352d"/></linearGradient><filter id="nikoGrain"><feTurbulence baseFrequency=".78" numOctaves="3" seed="37" type="fractalNoise" result="n"/><feColorMatrix in="n" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 .16 0"/><feBlend in="SourceGraphic" mode="soft-light"/></filter></defs>
+              <g filter="url(#nikoGrain)"><rect width="420" height="560" fill="url(#nikoBg)"/><g opacity=".32" fill="none" stroke="#c9c0b3"><path d="M20 84H166V246H20Z M34 112q24-20 48 0t48 0 M34 146q18-15 36 0t36 0t36 0 M34 184q30-24 60 0t60 0 M34 219q22-18 44 0t44 0"/></g><path d="M28 560Q59 381 168 345Q214 329 264 351Q376 396 399 560Z" fill="#171716"/><path d="M112 560Q139 427 211 394Q285 431 314 560Z" fill="#2b2a29"/><path d="M168 316L174 387Q210 416 247 385L252 309Z" fill="url(#nikoSkin)"/><path d="M142 170Q156 101 222 100Q291 104 304 180L284 283Q266 341 214 350Q160 337 141 277Z" fill="url(#nikoSkin)"/><path d="M143 208Q123 143 172 98Q229 64 284 111Q310 140 303 185Q276 143 244 146Q198 111 155 164Z" fill="#22201e"/><path d="M160 176Q184 140 217 149Q253 127 291 169L282 119Q214 73 158 128Z" fill="#141313"/><path d="M168 226q20-12 41 0 M242 225q19-12 39 0" fill="none" stroke="#3a2e27" stroke-width="4" stroke-linecap="round"/><circle cx="191" cy="230" r="3" fill="#161412"/><circle cx="263" cy="229" r="3" fill="#161412"/><path d="M222 226Q211 268 222 278Q235 282 244 272" fill="none" stroke="#604a3d" stroke-width="3"/><path d="M188 302Q219 311 252 295" fill="none" stroke="#4f3831" stroke-width="3"/><path d="M156 315Q211 364 271 309Q260 358 214 364Q171 352 156 315Z" fill="#2c2926" opacity=".65"/><path d="M115 478Q210 443 319 481" fill="none" stroke="#77736d"/><g transform="translate(310 430) rotate(-9)"><path d="M0 0L-26 112" stroke="#c9b99d" stroke-width="4" stroke-linecap="round"/><rect x="-52" y="70" width="44" height="54" rx="8" fill="#171716" stroke="#8d8b86"/><circle cx="-30" cy="96" r="13" fill="#070707" stroke="#b8764f"/></g></g>
+            </svg>
+            <figcaption class="micro"><span>Vienna · 10:06</span><span>R43–09</span></figcaption>
+          </figure>
+          <div class="owner-copy"><div><div class="owner-serial eyebrow"><span>Owner 09</span><span>Delivered 27.X.26</span></div><h3>Niko Shengelia</h3><p class="owner-role">Orchestra conductor · Vienna / Tbilisi</p></div><blockquote class="owner-quote">“It is not a watch for punctuality. It is a watch for hearing that two accounts of the same beat can disagree.”</blockquote><p class="owner-proof">Carried through 31 rehearsals of Bartók’s Concerto for Orchestra · witness hand used at every fermata</p></div>
+        </article>
+
+        <article class="owner-card reveal">
+          <figure class="owner-image">
+            <svg class="owner-portrait" viewBox="0 0 420 560" role="img" aria-label="Archival-style portrait of fictional structural engineer Lela Beridze">
+              <defs><linearGradient id="lelaBg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#5b554e"/><stop offset=".55" stop-color="#282521"/><stop offset="1" stop-color="#0b0a09"/></linearGradient><linearGradient id="lelaSkin" x1="0" x2="1"><stop stop-color="#d0b8a3"/><stop offset=".5" stop-color="#917261"/><stop offset="1" stop-color="#4d392f"/></linearGradient><filter id="lelaGrain"><feTurbulence baseFrequency=".73" numOctaves="3" seed="51" type="fractalNoise" result="n"/><feColorMatrix in="n" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 .17 0"/><feBlend in="SourceGraphic" mode="soft-light"/></filter></defs>
+              <g filter="url(#lelaGrain)"><rect width="420" height="560" fill="url(#lelaBg)"/><g opacity=".28" fill="none" stroke="#d3c2aa"><path d="M251 66H397V238H251Z M269 206L324 91L379 206Z M281 181h86 M294 154h60 M307 127h34"/><path d="M264 259h119 M264 278h91"/></g><path d="M30 560Q64 382 169 345Q216 329 265 351Q373 396 399 560Z" fill="#232321"/><path d="M105 560Q135 432 210 399Q287 432 321 560Z" fill="#3b3d3a"/><path d="M170 320L174 389Q211 419 247 388L249 314Z" fill="url(#lelaSkin)"/><path d="M143 174Q156 104 222 103Q290 107 301 181L282 284Q265 342 214 352Q162 338 142 278Z" fill="url(#lelaSkin)"/><path d="M144 236Q119 168 155 116Q190 72 246 96Q294 102 310 168L289 249Q275 188 253 149Q200 116 153 171Z" fill="#24201e"/><path d="M145 201Q178 158 215 176Q255 150 298 194L286 139Q224 98 159 146Z" fill="#181513"/><path d="M172 229q20-11 40 1 M241 229q19-11 38 1" fill="none" stroke="#3a2b25" stroke-width="4" stroke-linecap="round"/><circle cx="195" cy="233" r="3" fill="#171310"/><circle cx="262" cy="233" r="3" fill="#171310"/><path d="M225 229Q215 269 223 279Q236 283 244 273" fill="none" stroke="#62483c" stroke-width="3"/><path d="M191 301Q221 315 251 300" fill="none" stroke="#583d34" stroke-width="3"/><path d="M116 481Q211 448 316 483" fill="none" stroke="#8e8980"/><g transform="translate(113 449) rotate(8)"><rect x="-20" y="-8" width="44" height="58" rx="8" fill="#20211f" stroke="#9b9993"/><circle cx="2" cy="21" r="14" fill="#080808" stroke="#b8764f"/><path d="M2 21V10M2 21l8 5" stroke="#d6d1c7"/></g><path d="M44 298L135 264" stroke="#b69f79" stroke-width="5"/><path d="M44 291v14 M65 284v14 M86 277v14 M107 269v14" stroke="#3e3329"/></g>
+            </svg>
+            <figcaption class="micro"><span>Tbilisi · 14:53</span><span>R43–14</span></figcaption>
+          </figure>
+          <div class="owner-copy"><div><div class="owner-serial eyebrow"><span>Owner 14</span><span>Delivered 11.XI.26</span></div><h3>Lela Beridze</h3><p class="owner-role">Structural engineer · Tbilisi</p></div><blockquote class="owner-quote">“On a bridge, readings arrive from opposite banks. The comparator is a small machine that admits both can be honest.”</blockquote><p class="owner-proof">Carried on Enguri bridge inspections · tantalum case bears one recorded contact mark at 09:17</p></div>
+        </article>
+      </div>
+      <div class="owners-note micro"><span>Portrait sittings commissioned in each owner’s place of work</span><span>Fictional profiles created for the TAVRIK maison concept</span></div>
+    </section>
+
     <section class="custody" aria-labelledby="custody-title">
-      <div class="section-cap reveal"><span class="eyebrow">V · The covenant</span><i class="line"></i><span class="eyebrow">After the handover</span></div>
+      <div class="section-cap reveal"><span class="eyebrow">VI · The covenant</span><i class="line"></i><span class="eyebrow">After the handover</span></div>
       <div class="custody-intro">
         <h2 class="reveal" id="custody-title">The watch leaves.<br>Its record does not.</h2>
         <p class="lede reveal delay-1">An independent maker should not ask for belief where it can offer a promise in writing. Every Relay No. 43 has two records: one travels with the watch, one remains at the rate bench in Tbilisi.</p>
@@ -863,7 +1119,7 @@
 
     <section class="viewing" id="viewing" aria-labelledby="viewing-title">
       <div class="view-copy">
-        <span class="eyebrow reveal">VI · Private viewing</span>
+        <span class="eyebrow reveal">VII · Private viewing</span>
         <h2 class="reveal" id="viewing-title">See whether<br>it holds.</h2>
         <p class="body-copy reveal">We travel with one complete watch and one uncased calibre. There is no deposit and no purchase made at the table. The viewing is private, unhurried and led by the watchmaker who travelled with the movement.</p>
         <div class="appointments reveal">
@@ -938,17 +1194,39 @@
       }
 
       const texture = $('#dialTexture');
-      for (let ring = 0; ring < 34; ring++) {
-        const r = 43 + ring * 5.35;
-        const path = svgEl('circle', { cx: 350, cy: 430, r, fill: 'none', stroke: ring % 3 === 0 ? '#8c7b6b' : '#5c554e', 'stroke-width': ring % 4 === 0 ? .65 : .35, opacity: .18 + (ring % 5) * .018 });
-        texture.append(path);
+      const rosettePath = (base, amplitude, lobes, phase) => {
+        const points = [];
+        for (let degree = 0; degree <= 360; degree += 2) {
+          const angle = degree * Math.PI / 180;
+          const radius = base + Math.sin(angle * lobes + phase) * amplitude + Math.sin(angle * lobes * 2 - phase) * amplitude * .24;
+          points.push([350 + Math.cos(angle) * radius, 430 + Math.sin(angle) * radius]);
+        }
+        return points.map(([x, y], index) => `${index ? 'L' : 'M'}${x.toFixed(2)} ${y.toFixed(2)}`).join(' ') + ' Z';
+      };
+      for (let ring = 0; ring < 18; ring++) {
+        texture.append(svgEl('path', {
+          d: rosettePath(46 + ring * 9.2, 4.8 + (ring % 3) * .55, 12, ring * .31),
+          fill: 'none',
+          stroke: ring % 4 === 0 ? '#a38d7b' : ring % 2 ? '#675f58' : '#81766c',
+          'stroke-width': ring % 4 === 0 ? .72 : .42,
+          opacity: ring < 5 ? .3 : .22
+        }));
       }
+      for (let i = 0; i < 36; i++) {
+        texture.append(svgEl('ellipse', {
+          cx: 350, cy: 430, rx: 76, ry: 194,
+          fill: 'none', stroke: i % 6 === 0 ? '#b09b88' : '#756a61',
+          'stroke-width': i % 6 === 0 ? .45 : .28,
+          opacity: i % 6 === 0 ? .19 : .11,
+          transform: `rotate(${i * 10} 350 430)`
+        }));
+      }
+      texture.append(svgEl('circle', { cx: 350, cy: 430, r: 39, fill: 'none', stroke: '#b09a86', 'stroke-width': .8, opacity: .28 }));
       for (let i = 0; i < 7; i++) {
-        const path = svgEl('path', {
+        texture.append(svgEl('path', {
           d: `M ${118 + i * 5} ${388 + i * 8} C 205 ${350 - i * 3}, 274 ${478 + i * 4}, 353 ${421 - i * 2} S 496 ${360 + i * 8}, ${579 - i * 4} ${438 + i * 3}`,
-          fill: 'none', stroke: i === 3 ? '#a96543' : '#7e746b', 'stroke-width': i === 3 ? 1 : .45, opacity: i === 3 ? .4 : .18
-        });
-        texture.append(path);
+          fill: 'none', stroke: i === 3 ? '#a96543' : '#91857b', 'stroke-width': i === 3 ? 1.1 : .5, opacity: i === 3 ? .55 : .22
+        }));
       }
 
       const wireIndex = $('#wireIndex');
@@ -988,9 +1266,9 @@
           witnessAngle = lastRunningAngle;
           witnessHand.style.transform = `rotate(${witnessAngle}deg)`;
         }
-        requestAnimationFrame(tick);
+        if (!reduced) requestAnimationFrame(tick);
       };
-      requestAnimationFrame(tick);
+      tick();
 
       compareButton.addEventListener('click', () => {
         witnessHeld = !witnessHeld;
@@ -1014,23 +1292,120 @@
         }
       });
 
-      /* Subtle physical tilt. */
+      /* A continuous, user-driven 360° object view with a true profile beat. */
+      const clamp = (value, min = 0, max = 1) => Math.max(min, Math.min(max, value));
       const watchStage = $('#watchStage');
-      if (!reduced && matchMedia('(pointer:fine)').matches) {
-        watchStage.addEventListener('pointermove', event => {
-          const rect = watchStage.getBoundingClientRect();
-          const x = (event.clientX - rect.left) / rect.width - .5;
+      const watchFront = $('#watchFront');
+      const watchBack = $('#watchBack');
+      const watchEdge = $('#watchEdge');
+      const watchTurn = $('#watchTurn');
+      const turnReadout = $('#turnReadout');
+      const caseSweeps = $$('.case-sweep', watchStage);
+      let turnAngle = 0;
+      let casebackShown = false;
+      let draggingWatch = false;
+      let dragStartX = 0;
+      let dragStartAngle = 0;
+      let turnAnimation = 0;
+      const normalAngle = angle => ((angle % 360) + 360) % 360;
+      const syncTurnControl = () => {
+        watchTurn.setAttribute('aria-pressed', String(casebackShown));
+        watchTurn.textContent = casebackShown ? 'Return to the dial' : 'View calibre side';
+      };
+      const renderTurn = angle => {
+        turnAngle = angle;
+        const normalized = normalAngle(angle);
+        const radians = normalized * Math.PI / 180;
+        const cosine = Math.cos(radians);
+        const faceScale = Math.max(.035, Math.abs(cosine));
+        const faceOpacity = clamp((Math.abs(cosine) - .025) / .19);
+        const edgeOpacity = Math.pow(Math.abs(Math.sin(radians)), 8);
+        watchFront.style.transform = `scaleX(${faceScale})`;
+        watchBack.style.transform = `scaleX(${faceScale})`;
+        watchFront.style.opacity = cosine >= 0 ? faceOpacity : 0;
+        watchBack.style.opacity = cosine < 0 ? faceOpacity : 0;
+        watchFront.style.pointerEvents = cosine >= 0 ? '' : 'none';
+        watchBack.style.pointerEvents = cosine < 0 ? '' : 'none';
+        watchEdge.style.opacity = edgeOpacity;
+        watchEdge.style.transform = `translate(-50%,-50%) scaleX(${.72 + edgeOpacity * .28})`;
+        watchEdge.style.setProperty('--edge-shift', `${Math.sin(radians) * 10}px`);
+        caseSweeps.forEach(sweep => {
+          sweep.style.setProperty('--sheen-x', `${Math.sin(radians) * 145}px`);
+          sweep.style.setProperty('--sheen', String(.16 + Math.abs(cosine) * .34));
+        });
+        const view = edgeOpacity > .68 ? 'case profile' : cosine < 0 ? 'calibre' : 'dial';
+        turnReadout.textContent = `${reduced ? 'Button' : 'Drag'} to turn · ${String(Math.round(normalized)).padStart(3, '0')}° · ${view}`;
+      };
+      const animateTurn = target => {
+        cancelAnimationFrame(turnAnimation);
+        if (reduced) {
+          renderTurn(target);
+          return;
+        }
+        const start = turnAngle;
+        const startTime = performance.now();
+        const duration = 920;
+        const step = now => {
+          const progress = clamp((now - startTime) / duration);
+          const eased = 1 - Math.pow(1 - progress, 4);
+          renderTurn(start + (target - start) * eased);
+          if (progress < 1) turnAnimation = requestAnimationFrame(step);
+        };
+        turnAnimation = requestAnimationFrame(step);
+      };
+      watchTurn.addEventListener('click', () => {
+        casebackShown = !casebackShown;
+        const normalized = normalAngle(turnAngle);
+        const destination = casebackShown ? 180 : 0;
+        let delta = ((destination - normalized + 540) % 360) - 180;
+        if (Math.abs(delta) < .5 && destination !== normalized) delta = 180;
+        syncTurnControl();
+        animateTurn(turnAngle + delta);
+      });
+      watchStage.addEventListener('pointerdown', event => {
+        if (reduced || event.button > 0 || (event.target instanceof Element && event.target.closest('button'))) return;
+        cancelAnimationFrame(turnAnimation);
+        draggingWatch = true;
+        dragStartX = event.clientX;
+        dragStartAngle = turnAngle;
+        watchStage.classList.add('is-moving');
+        watchStage.setPointerCapture(event.pointerId);
+      });
+      watchStage.addEventListener('pointermove', event => {
+        const rect = watchStage.getBoundingClientRect();
+        if (draggingWatch) {
+          renderTurn(dragStartAngle + (event.clientX - dragStartX) * .82);
+          return;
+        }
+        if (!reduced && matchMedia('(pointer:fine)').matches) {
           const y = (event.clientY - rect.top) / rect.height - .5;
-          watchStage.classList.add('is-moving');
-          watchStage.style.setProperty('--ry', `${x * 8}deg`);
-          watchStage.style.setProperty('--rx', `${y * -6}deg`);
-        });
-        watchStage.addEventListener('pointerleave', () => {
-          watchStage.classList.remove('is-moving');
-          watchStage.style.setProperty('--ry', '0deg');
-          watchStage.style.setProperty('--rx', '0deg');
-        });
-      }
+          watchStage.style.setProperty('--rx', `${y * -4.5}deg`);
+        }
+      });
+      const releaseWatch = event => {
+        if (!draggingWatch) return;
+        draggingWatch = false;
+        watchStage.classList.remove('is-moving');
+        if (watchStage.hasPointerCapture(event.pointerId)) watchStage.releasePointerCapture(event.pointerId);
+        const normalized = normalAngle(turnAngle);
+        casebackShown = normalized > 90 && normalized < 270;
+        syncTurnControl();
+      };
+      watchStage.addEventListener('pointerup', releaseWatch);
+      watchStage.addEventListener('pointercancel', releaseWatch);
+      watchStage.addEventListener('pointerleave', () => {
+        if (!draggingWatch) watchStage.style.setProperty('--rx', '0deg');
+      });
+      watchStage.addEventListener('keydown', event => {
+        const keyTurns = { ArrowLeft: -15, ArrowRight: 15, Home: -normalAngle(turnAngle), End: 180 - normalAngle(turnAngle) };
+        if (!(event.key in keyTurns)) return;
+        event.preventDefault();
+        renderTurn(turnAngle + keyTurns[event.key]);
+        const normalized = normalAngle(turnAngle);
+        casebackShown = normalized > 90 && normalized < 270;
+        syncTurnControl();
+      });
+      renderTurn(0);
 
       /* Movement gears. */
       const gearTrain = $('#gearTrain');
@@ -1067,16 +1442,6 @@
       casebackTrain.append(makeCasebackGear(290, 477, 29, 24, 8));
       casebackTrain.append(makeCasebackGear(397, 303, 26, 22, 2));
 
-      /* Dial / calibre-side reveal. */
-      const watchTurn = $('#watchTurn');
-      let casebackShown = false;
-      watchTurn.addEventListener('click', () => {
-        casebackShown = !casebackShown;
-        watchStage.classList.toggle('is-back', casebackShown);
-        watchTurn.setAttribute('aria-pressed', String(casebackShown));
-        watchTurn.textContent = casebackShown ? 'Return to the dial' : 'View calibre side';
-      });
-
       /* Exploded calibre layer controls. */
       const layerButtons = $$('.layer-button');
       const movementLayers = $$('.movement-layer');
@@ -1092,22 +1457,130 @@
       layerButtons.forEach(button => button.addEventListener('click', () => setLayer(Number(button.dataset.target))));
       setLayer(0);
 
-      /* Scroll reveals, nav state and archival rail. */
+      /* Scroll cinema: one sentence and one answering object share the same progress. */
+      const cinemaChapters = $$('.cinema-chapter');
+      const smooth = value => {
+        const t = clamp(value);
+        return t * t * (3 - 2 * t);
+      };
+      const opacity = (chapter, selector, value) => {
+        const node = $(selector, chapter);
+        if (node) node.style.opacity = clamp(value);
+        return node;
+      };
+      const dash = (chapter, selector, value, length = 1000) => {
+        const node = $(selector, chapter);
+        if (node) node.style.strokeDashoffset = String(length * (1 - clamp(value)));
+        return node;
+      };
+      const renderStoryVisual = (chapter, beatProgress) => {
+        const [b0, b1, b2, b3, b4] = beatProgress;
+        const act = chapter.dataset.act;
+        if (act === 'wire') {
+          const running = $('.reg-second', chapter);
+          const minute = $('.reg-minute', chapter);
+          const witness = $('.compare-copper', chapter);
+          const runningAngle = b0 * 360 + b1 * 90 + b2 * 120 + b3 * 60 + b4 * 45;
+          if (running) running.style.transform = `rotate(${runningAngle}deg)`;
+          if (minute) minute.style.transform = `rotate(${b0 * 3 + b2 * 7}deg)`;
+          if (witness) {
+            witness.style.opacity = b3;
+            witness.style.transform = `rotate(${b0 * 360 + b1 * 90 + b2 * 120 + b3 * 57.42}deg)`;
+          }
+          opacity(chapter, '.regulator-glow', b0 * (1 - b1 * .72));
+          const tapPulse = b0 * (1 - b1) * (.38 + Math.sin(b0 * Math.PI * 4) * .32);
+          const tapOne = opacity(chapter, '.tap-one', tapPulse);
+          const tapTwo = opacity(chapter, '.tap-two', tapPulse * .72);
+          if (tapOne) tapOne.style.transform = `scale(${.65 + b0 * .55})`;
+          if (tapTwo) tapTwo.style.transform = `scale(${.5 + b0 * .8})`;
+          const routeProgress = clamp(b1 * .36 + b2 * .64);
+          const route = dash(chapter, '.route-draw', routeProgress);
+          const dot = opacity(chapter, '.signal-dot', clamp(b1 + b2));
+          if (route && dot) {
+            const point = route.getPointAtLength(route.getTotalLength() * routeProgress);
+            dot.style.transform = `translate(${point.x - 10}px,${point.y}px)`;
+          }
+          opacity(chapter, '.station-label', b2);
+          const door = opacity(chapter, '.workshop-door', b4);
+          if (door) door.setAttribute('transform', `translate(${704 - (1 - b4) * 32} 132)`);
+        }
+        if (act === 'ledger') {
+          opacity(chapter, '.entry-one', b0);
+          opacity(chapter, '.entry-two', b1);
+          opacity(chapter, '.entry-three', b2);
+          dash(chapter, '.ledger-writing', b2);
+          opacity(chapter, '.rain-lines', b3);
+          const pen = $('.ledger-pen', chapter);
+          if (pen) pen.setAttribute('transform', `translate(${700 - b1 * 72 - b2 * 58} ${154 + b0 * 85 + b1 * 70 + b2 * 58}) rotate(26)`);
+          const plate = opacity(chapter, '.inventory-plate', b4);
+          if (plate) plate.setAttribute('transform', `translate(267 ${535 - b4 * 30})`);
+        }
+        if (act === 'shutdown') {
+          const open = clamp(b0 - b4);
+          const left = $('.cabinet-door-left', chapter);
+          const right = $('.cabinet-door-right', chapter);
+          if (left) left.style.transform = `translateX(${-286 * open}px) perspective(700px) rotateY(${open * -10}deg)`;
+          if (right) right.style.transform = `translateX(${286 * open}px) perspective(700px) rotateY(${open * 10}deg)`;
+          const second = $('.reg-second', chapter);
+          if (second) second.style.transform = `rotate(${b2 * 760 + b4 * 80}deg)`;
+          dash(chapter, '.cabinet-pulse', b2);
+          const card = opacity(chapter, '.rate-card', b2 * (1 - b4 * .88));
+          if (card) card.setAttribute('transform', `translate(306 ${480 - b2 * 65 - b3 * 170}) scale(${.93 + b2 * .07})`);
+          const note = opacity(chapter, '.cabinet-note', b3 * (1 - b4));
+          if (note) note.setAttribute('transform', `translate(552 ${229 - b3 * 24}) rotate(-4)`);
+          const bar = $('.shutdown-bar', chapter);
+          if (bar) bar.setAttribute('width', String(616 * smooth(b4)));
+        }
+        if (act === 'discovery') {
+          const drawer = $('.discovery-drawer', chapter);
+          if (drawer) drawer.setAttribute('transform', `translate(${34 + b0 * 60} 118)`);
+          const stack = opacity(chapter, '.discovery-stack', b1 * (1 - b4 * .66));
+          if (stack) stack.setAttribute('transform', `translate(230 ${198 - b1 * 24}) rotate(${(1 - b1) * -2})`);
+          opacity(chapter, '.drawing-lines', b2 * (1 - b4 * .35));
+          $$('.drawing-line', chapter).forEach((line, index) => { line.style.strokeDashoffset = String(1000 * (1 - clamp(b2 - index * .08))); });
+          const marks = opacity(chapter, '.prototype-marks', b3 * (1 - b4 * .35));
+          if (marks) marks.setAttribute('transform', `translate(${118 + (1 - b3) * -40} 646)`);
+          const outline = opacity(chapter, '.watch-outline', b4);
+          if (outline) outline.setAttribute('transform', `translate(650 334) scale(${.78 + b4 * .22})`);
+        }
+      };
+      const renderChapter = (chapter, progress) => {
+        const beats = $$('.beat', chapter);
+        const count = beats.length;
+        const scaled = progress * count;
+        beats.forEach((beat, index) => {
+          const local = scaled - index;
+          const entering = smooth(local / .17);
+          const leaving = smooth((1 - local) / .18);
+          const visible = local < 0 || local > 1 ? 0 : Math.min(entering, leaving);
+          beat.style.opacity = visible;
+          beat.style.transform = `translateY(${(local < .5 ? 1 : -1) * (1 - visible) * 20}px)`;
+        });
+        const activeIndex = clamp(Math.floor(scaled), 0, count - 1);
+        const meter = $('.beat-meter .now b', chapter);
+        if (meter) meter.textContent = String(activeIndex + 1).padStart(2, '0');
+        chapter.style.setProperty('--chapter-progress', progress);
+        const cut = chapter.dataset.act === 'shutdown' ? (progress > .992 ? 1 : 0) : smooth((progress - .955) / .045);
+        chapter.style.setProperty('--cut', cut);
+        renderStoryVisual(chapter, beats.map((_, index) => smooth(scaled - index)));
+      };
+      const updateCinema = () => {
+        cinemaChapters.forEach(chapter => {
+          const rect = chapter.getBoundingClientRect();
+          const range = Math.max(1, chapter.offsetHeight - innerHeight);
+          renderChapter(chapter, clamp(-rect.top / range));
+        });
+      };
+      if (reduced) cinemaChapters.forEach(chapter => renderChapter(chapter, chapter.dataset.act === 'shutdown' ? .79 : 1));
+
+      /* Scroll reveals, navigation state and page progress. */
       const revealObserver = new IntersectionObserver(entries => {
         entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('is-visible'); });
       }, { threshold: .12, rootMargin: '0px 0px -5% 0px' });
       $$('.reveal').forEach(item => revealObserver.observe(item));
 
-      const moments = $$('.moment');
-      const momentObserver = new IntersectionObserver(entries => {
-        entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('is-current'); else entry.target.classList.remove('is-current'); });
-      }, { threshold: .45 });
-      moments.forEach(moment => momentObserver.observe(moment));
-
       const nav = $('#nav');
       const pageProgress = $('#pageProgress');
-      const timeline = $('#timeline');
-      const timelineFill = $('#timelineFill');
       const navLinks = $$('.nav-link');
       const sections = navLinks.map(link => $(link.getAttribute('href'))).filter(Boolean);
       let scrollQueued = false;
@@ -1119,9 +1592,7 @@
           const max = document.documentElement.scrollHeight - innerHeight;
           pageProgress.style.width = `${max > 0 ? y / max * 100 : 0}%`;
           nav.classList.toggle('is-scrolled', y > 40);
-          const tr = timeline.getBoundingClientRect();
-          const timelineProgress = Math.max(0, Math.min(1, (innerHeight * .5 - tr.top) / Math.max(1, tr.height - innerHeight * .3)));
-          timelineFill.style.height = `${timelineProgress * 100}%`;
+          if (!reduced) updateCinema();
           let active = '';
           sections.forEach(section => { if (section.getBoundingClientRect().top < innerHeight * .42) active = `#${section.id}`; });
           navLinks.forEach(link => link.classList.toggle('is-active', link.getAttribute('href') === active));
